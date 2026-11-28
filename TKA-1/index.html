@@ -33,7 +33,7 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 <section id="result" class="panel hidden"><h1>Simulasi Selesai</h1><p id="resultName"></p><div style="font-size:48px;font-weight:850;color:var(--teal)" id="score">—</div><p id="resultDetail"></p><div class="notice">Kunci jawaban dan pembahasan belum ditampilkan. Admin akan membukanya setelah sesi ujian ditutup.</div></section>
 </main>
 <script>
-const API="https://script.google.com/macros/s/AKfycbzCpyiA26okxL76CJ2f9DIbMNiNpkQ1BubBd4NRElOEwT97so6qd8dK8CEQy-ld-8RP/exec";
+const API="GAS_WEB_APP_URL";
 let exam=null,answers={},idx=0,deadline=0,tick=null;
 function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App belum dikonfigurasi."));return}
  const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{cleanup();reject(Error("Server tidak merespons. Periksa koneksi."))},18000);
@@ -44,7 +44,7 @@ function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS
 function pkg(){return document.getElementById("grade").value+"_"+document.getElementById("subject").value}
 async function startExam(){const name=document.getElementById("name").value.trim(),code=document.getElementById("access").value.trim();if(!name||!code){msg("Isi nama dan kode akses.");return}
  const b=document.getElementById("start");b.disabled=true;msg("Menghubungkan ke sesi...");
- try{const r=await api("start",{name,package:pkg(),accessCode:code});exam=r.exam;answers={};idx=0;deadline=Date.now()+exam.durationMinutes*60000;document.getElementById("login").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examTitle").textContent=exam.title;document.getElementById("participant").textContent=name+" • "+exam.packageLabel;render();tick=setInterval(clock,1000);clock()}catch(e){msg(e.message)}finally{b.disabled=false}}
+ try{const r=await api("start",{name,package:pkg(),accessCode:code});exam=r.exam||r;if(!exam.questions||!exam.durationMinutes||!exam.token)throw Error("Respons sesi dari server belum lengkap. Periksa backend Code.gs dan deploy versi terbaru.");answers={};idx=0;deadline=Date.now()+exam.durationMinutes*60000;document.getElementById("login").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examTitle").textContent=exam.title;document.getElementById("participant").textContent=name+" • "+exam.packageLabel;render();tick=setInterval(clock,1000);clock()}catch(e){msg(e.message)}finally{b.disabled=false}}
 function msg(t){document.getElementById("loginMsg").textContent=t}
 function clock(){let left=Math.max(0,deadline-Date.now()),sec=Math.floor(left/1000);document.getElementById("timer").textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":");if(left<=0){clearInterval(tick);submitExam(true)}}
 function render(){let q=exam.questions[idx];document.getElementById("counter").textContent=`Soal ${idx+1} dari ${exam.questions.length}`;document.getElementById("qtype").textContent=q.type==="PG"?"Pilihan Ganda":q.type==="MCMA"?"Pilihan Ganda Kompleks":"Kategori Benar/Salah";document.getElementById("bar").style.width=((idx+1)/exam.questions.length*100)+"%";
