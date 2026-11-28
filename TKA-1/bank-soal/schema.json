@@ -1,0 +1,33 @@
+{
+  "packages": [
+    {
+      "id": "SD6_BI",
+      "count": 40,
+      "PG": 30,
+      "MCMA": 5,
+      "KATEGORI": 5
+    },
+    {
+      "id": "SD6_MAT",
+      "count": 40,
+      "PG": 30,
+      "MCMA": 5,
+      "KATEGORI": 5
+    },
+    {
+      "id": "SMP9_BI",
+      "count": 40,
+      "PG": 30,
+      "MCMA": 5,
+      "KATEGORI": 5
+    },
+    {
+      "id": "SMP9_MAT",
+      "count": 40,
+      "PG": 30,
+      "MCMA": 5,
+      "KATEGORI": 5
+    }
+  ],
+  "note": "Bank latihan orisinal TKA Mam Is, bukan soal resmi pemerintah."
+}

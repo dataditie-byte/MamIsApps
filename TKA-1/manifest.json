@@ -1,0 +1,9 @@
+{
+  "name": "TKA Mam Is",
+  "short_name": "TKA Mam Is",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102b4e",
+  "icons": []
+}

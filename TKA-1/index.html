@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TKA Mam Is | Simulasi</title><meta name="theme-color" content="#102b4e">
+<style>
+:root{--navy:#102b4e;--red:#cf2027;--teal:#00a6a6;--orange:#f47b12;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Arial;color:#17283c;background:var(--bg)}
+header{background:white;border-bottom:4px solid var(--teal);padding:12px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+header img{width:82px;height:auto}header b{color:var(--navy)}header small{display:block;color:#52647a}
+main{max-width:900px;margin:24px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 22px #102b4e12;margin-bottom:16px}
+h1,h2{color:var(--navy);margin-top:0}.muted{color:#607187}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select{width:100%;padding:13px;border:1px solid #ccd5df;border-radius:9px;font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);color:white;font-weight:700;font:inherit;cursor:pointer}button.alt{background:var(--teal)}button:disabled{opacity:.5}
+.primary{width:100%;margin-top:16px}.hidden{display:none!important}.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.progress{height:8px;background:#e5ebf1;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:var(--teal)}
+.opt{display:flex;gap:10px;padding:12px;border:1px solid #dce3eb;border-radius:10px;margin:8px 0;font-weight:500;cursor:pointer}.opt input{width:auto;margin:3px 0}
+.statement{padding:12px;border:1px solid #e0e6ed;border-radius:10px;margin:10px 0}.statement select{max-width:170px;margin-top:8px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.nav button{padding:7px 11px;background:#e6edf4;color:#26384d}.nav button.done{background:#c8efea}.nav button.current{outline:2px solid var(--orange)}
+.actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.timer{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.notice{padding:12px;background:#fff5e9;border-left:4px solid var(--orange);border-radius:8px}.success{background:#e9f8f4;border-left-color:var(--teal)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header img{width:64px}main{margin:14px auto}.panel{padding:16px}}
+</style></head><body>
+<header><img src="assets/logo-mam-is.png" alt="Logo Sanggar Belajar Mam Is"><div><b>TKA MAM IS</b><small>Simulasi Tes Kemampuan Akademik</small></div></header>
+<main>
+<section id="login" class="panel"><h1>Selamat Datang</h1><p class="muted">Simulasi untuk Kelas VI SD dan Kelas IX SMP. Pastikan koneksi internet stabil selama ujian.</p>
+<div class="grid"><div><label>Nama peserta</label><input id="name" autocomplete="name" placeholder="Nama lengkap"></div><div><label>Kelas</label><select id="grade"><option value="SD6">Kelas VI SD</option><option value="SMP9">Kelas IX SMP</option></select></div>
+<div><label>Mata pelajaran</label><select id="subject"><option value="BI">Bahasa Indonesia</option><option value="MAT">Matematika</option></select></div><div><label>Kode akses</label><input id="access" placeholder="Kode dari pengawas" autocomplete="off"></div></div>
+<div class="notice" style="margin-top:14px">Setelah ujian dikirim, nilai langsung ditampilkan. Kunci dan pembahasan baru dapat dibuka setelah sesi ditutup oleh admin.</div>
+<button id="start" class="primary" onclick="startExam()">Mulai Simulasi</button><p id="loginMsg" class="muted"></p></section>
+<section id="exam" class="panel hidden"><div class="qhead"><div><b id="examTitle">Simulasi</b><div class="muted" id="participant"></div></div><div class="timer" id="timer">00:00:00</div></div>
+<div class="progress"><i id="bar" style="width:0%"></i></div><div class="qhead"><span id="counter"></span><span class="muted" id="qtype"></span></div>
+<div id="question"></div><div id="navigator" class="nav"></div>
+<div class="actions"><button id="prev" class="alt" onclick="move(-1)">Sebelumnya</button><button id="next" onclick="move(1)">Berikutnya</button><button id="submit" class="hidden" onclick="submitExam()">Kirim Jawaban</button></div></section>
+<section id="result" class="panel hidden"><h1>Simulasi Selesai</h1><p id="resultName"></p><div style="font-size:48px;font-weight:850;color:var(--teal)" id="score">—</div><p id="resultDetail"></p><div class="notice">Kunci jawaban dan pembahasan belum ditampilkan. Admin akan membukanya setelah sesi ujian ditutup.</div></section>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbzCpyiA26okxL76CJ2f9DIbMNiNpkQ1BubBd4NRElOEwT97so6qd8dK8CEQy-ld-8RP/exec";
+let exam=null,answers={},idx=0,deadline=0,tick=null;
+function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App belum dikonfigurasi."));return}
+ const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{cleanup();reject(Error("Server tidak merespons. Periksa koneksi."))},18000);
+ function cleanup(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{cleanup();r&&r.ok?resolve(r):reject(Error(r?.error||"Permintaan gagal"))};
+ s.onerror=()=>{cleanup();reject(Error("Gagal menghubungi server"))};
+ const payload=encodeURIComponent(JSON.stringify(data));s.src=API+"?action="+encodeURIComponent(action)+"&data="+payload+"&callback="+cb;document.body.appendChild(s)
+ })}
+function pkg(){return document.getElementById("grade").value+"_"+document.getElementById("subject").value}
+async function startExam(){const name=document.getElementById("name").value.trim(),code=document.getElementById("access").value.trim();if(!name||!code){msg("Isi nama dan kode akses.");return}
+ const b=document.getElementById("start");b.disabled=true;msg("Menghubungkan ke sesi...");
+ try{const r=await api("start",{name,package:pkg(),accessCode:code});exam=r.exam;answers={};idx=0;deadline=Date.now()+exam.durationMinutes*60000;document.getElementById("login").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examTitle").textContent=exam.title;document.getElementById("participant").textContent=name+" • "+exam.packageLabel;render();tick=setInterval(clock,1000);clock()}catch(e){msg(e.message)}finally{b.disabled=false}}
+function msg(t){document.getElementById("loginMsg").textContent=t}
+function clock(){let left=Math.max(0,deadline-Date.now()),sec=Math.floor(left/1000);document.getElementById("timer").textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":");if(left<=0){clearInterval(tick);submitExam(true)}}
+function render(){let q=exam.questions[idx];document.getElementById("counter").textContent=`Soal ${idx+1} dari ${exam.questions.length}`;document.getElementById("qtype").textContent=q.type==="PG"?"Pilihan Ganda":q.type==="MCMA"?"Pilihan Ganda Kompleks":"Kategori Benar/Salah";document.getElementById("bar").style.width=((idx+1)/exam.questions.length*100)+"%";
+ let html="";if(q.passage)html+=`<div class="notice"><b>Bacaan</b><p>${esc(q.passage)}</p></div>`;html+=`<h2 style="margin-top:18px">${esc(q.stem)}</h2>`;
+ if(q.type==="PG"||q.type==="MCMA"){q.options.forEach((o,i)=>{let checked=q.type==="PG"?answers[q.id]===i:(answers[q.id]||[]).includes(i);html+=`<label class="opt"><input type="${q.type==="PG"?"radio":"checkbox"}" name="ans" ${checked?"checked":""} onchange="choose(${i},'${q.type}')"><span>${"ABCDEFGH"[i]||i+1}. ${esc(o)}</span></label>`})}
+ else {q.statements.forEach((s,i)=>{let v=(answers[q.id]||{})[i]??"";html+=`<div class="statement"><b>${i+1}.</b> ${esc(s)}<select onchange="chooseCat(${i},this.value)"><option value="">Pilih</option><option value="true" ${v===true?"selected":""}>Benar</option><option value="false" ${v===false?"selected":""}>Salah</option></select></div>`})}
+ document.getElementById("question").innerHTML=html;document.getElementById("prev").disabled=idx===0;document.getElementById("next").classList.toggle("hidden",idx===exam.questions.length-1);document.getElementById("submit").classList.toggle("hidden",idx!==exam.questions.length-1);
+ let nav="";exam.questions.forEach((x,i)=>{let done=answers[x.id]!==undefined&&(x.type!=="KATEGORI"||Object.keys(answers[x.id]).length===x.statements.length);nav+=`<button class="${i===idx?"current":""} ${done?"done":""}" onclick="goto(${i})">${i+1}</button>`});document.getElementById("navigator").innerHTML=nav}
+function choose(i,t){let q=exam.questions[idx];if(t==="PG")answers[q.id]=i;else{let a=answers[q.id]||[];answers[q.id]=a.includes(i)?a.filter(x=>x!==i):[...a,i]}render()}
+function chooseCat(i,v){let q=exam.questions[idx],a=answers[q.id]||{};if(v==="")delete a[i];else a[i]=v==="true";answers[q.id]=a;render()}
+function move(d){idx=Math.max(0,Math.min(exam.questions.length-1,idx+d));render()}function goto(i){idx=i;render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function submitExam(auto=false){if(!exam)return;if(!auto&&!confirm("Kirim jawaban sekarang? Jawaban tidak dapat diubah setelah dikirim."))return;document.getElementById("submit").disabled=true;try{let r=await api("submit",{token:exam.token,answers,auto});clearInterval(tick);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("resultName").textContent=r.name;document.getElementById("score").textContent=Number(r.score).toFixed(2);document.getElementById("resultDetail").textContent=`Benar ${r.correct} dari ${r.total} soal • ${r.packageLabel}`;exam=null}catch(e){alert(e.message);document.getElementById("submit").disabled=false}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script><link rel="manifest" href="manifest.json"></body></html>

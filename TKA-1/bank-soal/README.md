@@ -1,0 +1,1 @@
+Bank soal latihan orisinal TKA Mam Is. Impor file `questions.json` melalui halaman admin. Empat paket, masing-masing 40 soal: 30 PG, 5 MCMA, 5 kategori Benar/Salah. Kunci dan pembahasan disimpan pada backend setelah impor dan tidak dikirim ke browser peserta.

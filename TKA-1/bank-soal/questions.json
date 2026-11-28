@@ -1,0 +1,2943 @@
+{
+  "version": "1.0.0",
+  "total": 160,
+  "packages": [
+    {
+      "id": "Q001",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Gagasan utama teks tersebut adalah ....",
+      "options": [
+        "Lomba membaca tercepat",
+        "Aturan membeli buku",
+        "Program membaca untuk membangun kebiasaan",
+        "Kegiatan olahraga"
+      ],
+      "key": 2,
+      "explanation": "Teks menjelaskan program membaca dan tujuannya.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q002",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Buku dapat diperpanjang apabila ....",
+      "options": [
+        "dipinjam teman",
+        "sudah rusak",
+        "belum dibaca",
+        "tidak sedang dipesan"
+      ],
+      "key": 3,
+      "explanation": "Perpanjangan hanya dapat dilakukan jika tidak sedang dipesan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q003",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Program berlangsung pada ....",
+      "options": [
+        "setiap hari",
+        "Selasa dan Kamis",
+        "Senin dan Rabu",
+        "Sabtu dan Minggu"
+      ],
+      "key": 1,
+      "explanation": "Jadwal disebutkan secara langsung dalam teks.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q004",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Tujuan program Baca 15 Menit adalah ....",
+      "options": [
+        "membangun kebiasaan membaca",
+        "menggantikan pelajaran",
+        "mengurangi jumlah buku",
+        "menentukan siswa tercepat"
+      ],
+      "key": 0,
+      "explanation": "Tujuan dinyatakan pada kalimat terakhir.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q005",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Makna kata 'ulasan' adalah ....",
+      "options": [
+        "petunjuk arah",
+        "daftar harga",
+        "jadwal kegiatan",
+        "tanggapan atau penilaian terhadap sesuatu"
+      ],
+      "key": 3,
+      "explanation": "Ulasan berisi tanggapan atau penilaian.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q006",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Informasi tersurat dalam teks adalah ....",
+      "options": [
+        "masa pinjam tujuh hari",
+        "semua siswa membaca novel",
+        "buku tidak boleh diperpanjang",
+        "koleksi berjumlah seribu buku"
+      ],
+      "key": 0,
+      "explanation": "Masa pinjam tujuh hari disebutkan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q007",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kata 'bukan' dalam kalimat terakhir berfungsi ....",
+      "options": [
+        "menunjukkan waktu",
+        "menyangkal atau membedakan tujuan",
+        "menyatakan tempat",
+        "menyatakan sebab"
+      ],
+      "key": 1,
+      "explanation": "Kata bukan menegaskan bahwa program bukan perlombaan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q008",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Judul paling tepat adalah ....",
+      "options": [
+        "Cara Menjual Buku",
+        "Lomba Membaca Tercepat",
+        "Hari Olahraga Sekolah",
+        "Membangun Kebiasaan Membaca"
+      ],
+      "key": 3,
+      "explanation": "Judul mencakup gagasan utama teks.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q009",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Pernyataan berupa opini adalah ....",
+      "options": [
+        "Program ini sangat menyenangkan",
+        "Buku dipinjam tujuh hari",
+        "Program berlangsung Selasa dan Kamis",
+        "Ulasan dibuat akhir bulan"
+      ],
+      "key": 0,
+      "explanation": "Sangat menyenangkan merupakan penilaian subjektif.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q010",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kalimat efektif adalah ....",
+      "options": [
+        "Siswa semuanya bersama-sama membaca.",
+        "Buku-buku itu dibaca oleh para siswa-siswa.",
+        "Siswa membaca buku sebelum pelajaran.",
+        "Para siswa-siswa membaca buku."
+      ],
+      "key": 2,
+      "explanation": "Kalimat pertama ringkas dan jelas.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q011",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Jika buku sedang dipesan, siswa ....",
+      "options": [
+        "harus membeli buku",
+        "dapat membatalkan program",
+        "tidak dapat memperpanjang pinjaman",
+        "boleh menyimpan selamanya"
+      ],
+      "key": 2,
+      "explanation": "Teks menyebut syarat perpanjangan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q012",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Simpulan yang tepat adalah ....",
+      "options": [
+        "Program mencari pembaca tercepat",
+        "Program melarang peminjaman",
+        "Program hanya untuk guru",
+        "Program membiasakan siswa membaca secara rutin"
+      ],
+      "key": 3,
+      "explanation": "Simpulan merangkum tujuan program.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q013",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kata 'tersebut' biasanya merujuk pada ....",
+      "options": [
+        "hal yang telah disebutkan",
+        "orang yang tidak dikenal",
+        "hal yang belum terjadi",
+        "tempat yang jauh"
+      ],
+      "key": 0,
+      "explanation": "Kata tersebut merujuk pada informasi sebelumnya.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q014",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kalimat ajakan santun adalah ....",
+      "options": [
+        "Kamu harus diam!",
+        "Mari manfaatkan waktu untuk membaca.",
+        "Jangan banyak bertanya!",
+        "Pokoknya ikut saja!"
+      ],
+      "key": 1,
+      "explanation": "Ungkapan mari merupakan ajakan santun.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q015",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Informasi yang tidak ada dalam teks adalah ....",
+      "options": [
+        "jumlah koleksi buku",
+        "tujuan program",
+        "masa pinjam",
+        "jadwal program"
+      ],
+      "key": 0,
+      "explanation": "Jumlah koleksi tidak disebutkan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q016",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kalimat utama paragraf berisi ....",
+      "options": [
+        "nama penerbit",
+        "gagasan pokok",
+        "contoh tambahan saja",
+        "tanda baca"
+      ],
+      "key": 1,
+      "explanation": "Kalimat utama menyampaikan inti paragraf.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q017",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kata baku yang tepat adalah ....",
+      "options": [
+        "aktifitas",
+        "apotik",
+        "ijin",
+        "aktivitas"
+      ],
+      "key": 3,
+      "explanation": "Bentuk baku adalah aktivitas.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q018",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Tanda baca yang tepat untuk mengakhiri kalimat berita adalah ....",
+      "options": [
+        "tanda tanya",
+        "tanda seru selalu",
+        "titik dua",
+        "titik"
+      ],
+      "key": 3,
+      "explanation": "Kalimat berita diakhiri tanda titik.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q019",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Makna 'kebiasaan' adalah ....",
+      "options": [
+        "sesuatu yang tidak dikenal",
+        "sesuatu yang sekali terjadi",
+        "sesuatu yang dilarang",
+        "sesuatu yang dilakukan berulang"
+      ],
+      "key": 3,
+      "explanation": "Kebiasaan terbentuk melalui pengulangan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q020",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Tujuan penulis teks informasi adalah ....",
+      "options": [
+        "menghibur dengan cerita khayalan",
+        "menceritakan konflik keluarga",
+        "menawarkan makanan",
+        "memberi informasi program membaca"
+      ],
+      "key": 3,
+      "explanation": "Teks memuat informasi faktual tentang program.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q021",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kata hubung 'dan' menyatakan ....",
+      "options": [
+        "pilihan yang saling meniadakan",
+        "pertentangan",
+        "penambahan",
+        "sebab"
+      ],
+      "key": 2,
+      "explanation": "Dan menghubungkan unsur setara.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q022",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Ulasan buku dibuat pada ....",
+      "options": [
+        "akhir bulan",
+        "setiap pagi",
+        "awal semester saja",
+        "hari libur"
+      ],
+      "key": 0,
+      "explanation": "Waktu tersebut disebutkan dalam teks.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q023",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Salah satu aturan peminjaman adalah ....",
+      "options": [
+        "buku harus dibeli",
+        "buku hanya untuk guru",
+        "buku dipinjam tujuh hari",
+        "buku tidak boleh dibaca"
+      ],
+      "key": 2,
+      "explanation": "Aturan masa pinjam tercantum dalam teks.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q024",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Frasa 'membaca tercepat' menunjukkan ....",
+      "options": [
+        "lama peminjaman",
+        "jumlah buku",
+        "kecepatan membaca",
+        "pemahaman mendalam"
+      ],
+      "key": 2,
+      "explanation": "Kata tercepat berkaitan dengan kecepatan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q025",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kalimat yang mengandung fakta adalah ....",
+      "options": [
+        "Buku dipinjam selama tujuh hari",
+        "Membaca selalu membosankan",
+        "Semua buku sangat bagus",
+        "Program ini paling hebat"
+      ],
+      "key": 0,
+      "explanation": "Masa pinjam dapat diverifikasi.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q026",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Pesan yang sesuai adalah ....",
+      "options": [
+        "buku tidak perlu dipinjam",
+        "membaca rutin lebih penting daripada berlomba cepat",
+        "siswa harus membaca tanpa memahami",
+        "ulasan tidak berguna"
+      ],
+      "key": 1,
+      "explanation": "Tujuan program adalah membangun kebiasaan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q027",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kata 'diperpanjang' berarti ....",
+      "options": [
+        "buku dibeli",
+        "masa pinjam ditambah",
+        "buku dipotong",
+        "buku dihilangkan"
+      ],
+      "key": 1,
+      "explanation": "Diperpanjang berarti ditambah durasinya.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q028",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Teks tersebut termasuk teks ....",
+      "options": [
+        "informasi",
+        "drama",
+        "puisi",
+        "pantun"
+      ],
+      "key": 0,
+      "explanation": "Teks menyampaikan informasi dan aturan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q029",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Kalimat tanya yang tepat diakhiri dengan ....",
+      "options": [
+        "titik",
+        "tanda hubung",
+        "koma",
+        "tanda tanya"
+      ],
+      "key": 3,
+      "explanation": "Kalimat tanya memakai tanda tanya.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q030",
+      "package": "SD6_BI",
+      "type": "PG",
+      "stem": "Informasi utama perlu dibedakan dari rincian agar pembaca ....",
+      "options": [
+        "mengabaikan isi",
+        "memahami inti teks",
+        "menghafal semua kata",
+        "membaca lebih lambat"
+      ],
+      "key": 1,
+      "explanation": "Gagasan utama membantu memahami inti.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q031",
+      "package": "SD6_BI",
+      "type": "MCMA",
+      "stem": "Pilih informasi yang benar dari teks.",
+      "options": [
+        "Buku selalu dapat diperpanjang",
+        "Ulasan dibuat akhir bulan",
+        "Masa pinjam tujuh hari",
+        "Program berlangsung Selasa dan Kamis"
+      ],
+      "key": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Pernyataan terakhir salah karena ada syarat pemesanan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q032",
+      "package": "SD6_BI",
+      "type": "MCMA",
+      "stem": "Pilih ciri teks informasi.",
+      "options": [
+        "dapat menjelaskan aturan",
+        "selalu berisi tokoh khayalan",
+        "memuat informasi yang dapat diperiksa",
+        "menyajikan fakta"
+      ],
+      "key": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Teks informasi menyajikan keterangan dan fakta.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q033",
+      "package": "SD6_BI",
+      "type": "MCMA",
+      "stem": "Pilih kalimat efektif.",
+      "options": [
+        "Kami menulis ulasan buku.",
+        "Para siswa-siswa sedang membaca.",
+        "Siswa membaca sebelum pelajaran.",
+        "Ia sangat paling rajin."
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "explanation": "Kalimat 1 dan 3 tidak boros kata.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q034",
+      "package": "SD6_BI",
+      "type": "MCMA",
+      "stem": "Pilih fakta dalam teks.",
+      "options": [
+        "Program paling menyenangkan",
+        "Buku dipinjam tujuh hari",
+        "Program berlangsung dua hari tertentu",
+        "Ulasan dibuat akhir bulan"
+      ],
+      "key": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Fakta tercantum dan dapat diverifikasi.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q035",
+      "package": "SD6_BI",
+      "type": "MCMA",
+      "stem": "Pilih pesan yang sesuai.",
+      "options": [
+        "Membaca bukan sekadar lomba cepat",
+        "Ulasan dapat menyampaikan kesan",
+        "Buku tidak perlu dipinjam",
+        "Membangun rutinitas membaca"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Ketiganya sesuai tujuan program.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q036",
+      "package": "SD6_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah berdasarkan teks.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [
+        "Program berjalan Selasa dan Kamis.",
+        "Masa pinjam tujuh hari.",
+        "Perpanjangan tanpa syarat selalu boleh.",
+        "Ulasan dibuat akhir bulan.",
+        "Tujuan program membangun kebiasaan membaca."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q037",
+      "package": "SD6_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang fakta dan opini.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [
+        "Jadwal program merupakan fakta.",
+        "Ungkapan paling menyenangkan merupakan opini.",
+        "Jumlah koleksi disebutkan.",
+        "Masa pinjam disebutkan.",
+        "Penilaian pribadi selalu fakta."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q038",
+      "package": "SD6_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang bahasa.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [
+        "Kata 'dan' menyatakan penambahan.",
+        "Kata 'bukan' dapat menyangkal.",
+        "Kalimat efektif boleh boros kata.",
+        "Kalimat tanya diakhiri tanda tanya.",
+        "Kata baku adalah aktivitas."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q039",
+      "package": "SD6_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang pemahaman teks.",
+      "options": [],
+      "key": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [
+        "Teks bertujuan memberi informasi.",
+        "Program merupakan perlombaan tercepat.",
+        "Buku dapat diperpanjang dengan syarat.",
+        "Ulasan merupakan tanggapan terhadap buku.",
+        "Jumlah koleksi perpustakaan diketahui."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q040",
+      "package": "SD6_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang simpulan.",
+      "options": [],
+      "key": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Perpustakaan sekolah menjalankan program Baca 15 Menit setiap Selasa dan Kamis sebelum pelajaran. Buku dipinjam selama tujuh hari dan dapat diperpanjang satu kali jika tidak sedang dipesan. Pada akhir bulan, siswa menulis ulasan buku. Program ini bertujuan membangun kebiasaan membaca, bukan berlomba membaca tercepat.",
+      "statements": [
+        "Membaca rutin menjadi tujuan program.",
+        "Semua siswa wajib membaca novel tertentu.",
+        "Program memiliki jadwal khusus.",
+        "Ulasan dibuat pada akhir bulan.",
+        "Teks menyebutkan harga buku."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q041",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Gagasan utama teks adalah ....",
+      "options": [
+        "Satu kegiatan pasti menjadi penyebab tunggal",
+        "Program berlangsung satu hari",
+        "Data perubahan sampah perlu ditafsirkan hati-hati",
+        "Sekolah tidak melakukan evaluasi"
+      ],
+      "key": 2,
+      "explanation": "Teks menekankan perubahan dan keterbatasan kesimpulan kausal.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q042",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Penurunan jumlah kantong dari pekan pertama keempat adalah ....",
+      "options": [
+        "18 kantong",
+        "7 kantong",
+        "25 kantong",
+        "11 kantong"
+      ],
+      "key": 3,
+      "explanation": "18 dikurangi 7 sama dengan 11.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q043",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Mengapa penyebab tunggal belum dapat dipastikan?",
+      "options": [
+        "beberapa kegiatan berlangsung bersamaan",
+        "sampah tidak diukur",
+        "tidak ada angka yang dicatat",
+        "program tidak berlangsung"
+      ],
+      "key": 0,
+      "explanation": "Ada tempat isi ulang dan kampanye kelas secara bersamaan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q044",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Pernyataan yang paling kuat didukung teks adalah ....",
+      "options": [
+        "sampah menjadi nol",
+        "jumlah kantong turun selama program",
+        "semua siswa berhenti memakai plastik",
+        "kampanye kelas satu-satunya penyebab"
+      ],
+      "key": 1,
+      "explanation": "Angka menunjukkan penurunan dari 18 ke 7.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q045",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Makna 'penyebab tunggal' adalah ....",
+      "options": [
+        "satu faktor sebagai sebab",
+        "banyak faktor sekaligus",
+        "kesimpulan sementara",
+        "hasil pengukuran"
+      ],
+      "key": 0,
+      "explanation": "Tunggal berarti satu.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q046",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Simpulan hati-hati adalah ....",
+      "options": [
+        "terjadi penurunan selama program, tetapi penyebab spesifik belum pasti",
+        "data tidak menunjukkan perubahan",
+        "kampanye tidak mungkin berpengaruh",
+        "program pasti menjadi satu-satunya penyebab"
+      ],
+      "key": 0,
+      "explanation": "Simpulan tidak boleh melampaui data.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q047",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Fungsi angka dalam teks adalah ....",
+      "options": [
+        "menggantikan seluruh penjelasan",
+        "menghias paragraf",
+        "menunjukkan nomor kelas",
+        "menunjukkan perubahan secara kuantitatif"
+      ],
+      "key": 3,
+      "explanation": "Angka memberi bukti kuantitatif.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q048",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kata 'karena' menyatakan hubungan ....",
+      "options": [
+        "pilihan",
+        "sebab",
+        "urutan",
+        "pertentangan"
+      ],
+      "key": 1,
+      "explanation": "Karena memperkenalkan alasan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q049",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kalimat efektif adalah ....",
+      "options": [
+        "Para siswa-siswa membawa botol-botol.",
+        "Sekolah menyediakan tempat isi ulang air.",
+        "Program tersebut sangat paling baik.",
+        "Semua siswa semuanya ikut serta."
+      ],
+      "key": 1,
+      "explanation": "Kalimat pertama tidak boros kata.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q050",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Opini ditunjukkan oleh kalimat ....",
+      "options": [
+        "Kampanye dilakukan di kelas",
+        "Uji coba berlangsung empat pekan",
+        "Program itu paling berhasil sepanjang masa",
+        "Jumlah turun menjadi tujuh kantong"
+      ],
+      "key": 2,
+      "explanation": "Paling berhasil merupakan penilaian.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q051",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Data pembanding berguna untuk ....",
+      "options": [
+        "mengganti pengukuran",
+        "menghapus hasil",
+        "menghias laporan",
+        "membantu menguji pengaruh program"
+      ],
+      "key": 3,
+      "explanation": "Kelompok pembanding membantu analisis sebab-akibat.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q052",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Korelasi waktu tidak otomatis membuktikan ....",
+      "options": [
+        "hubungan sebab-akibat",
+        "perubahan angka",
+        "urutan waktu",
+        "adanya program"
+      ],
+      "key": 0,
+      "explanation": "Dua hal terjadi bersamaan belum tentu satu menyebabkan lainnya.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q053",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Teks tersebut terutama bersifat ....",
+      "options": [
+        "persuasif komersial",
+        "khayalan",
+        "informatif dan evaluatif",
+        "anekdot humor"
+      ],
+      "key": 2,
+      "explanation": "Teks menyampaikan data dan batas interpretasi.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q054",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Pernyataan yang melampaui bukti adalah ....",
+      "options": [
+        "kampanye berlangsung bersamaan",
+        "program berjalan empat pekan",
+        "tempat isi ulang pasti menjadi satu-satunya penyebab",
+        "jumlah turun 11 kantong"
+      ],
+      "key": 2,
+      "explanation": "Data tidak mengisolasi satu faktor.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q055",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Istilah 'rata-rata' merujuk pada ....",
+      "options": [
+        "ukuran pemusatan data",
+        "jumlah kategori",
+        "nilai minimum saja",
+        "nilai maksimum saja"
+      ],
+      "key": 0,
+      "explanation": "Rata-rata adalah mean.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q056",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Tujuan evaluasi program adalah ....",
+      "options": [
+        "membuat klaim tanpa data",
+        "menilai perubahan berdasarkan bukti",
+        "menghindari pengukuran",
+        "mencari kambing hitam"
+      ],
+      "key": 1,
+      "explanation": "Evaluasi menilai hasil dan keterbatasannya.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q057",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kalimat transisi yang tepat adalah ....",
+      "options": [
+        "Selain itu, tokoh utama berlari.",
+        "Data tersebut menunjukkan penurunan, namun belum memastikan penyebabnya.",
+        "Pokoknya semua sudah jelas.",
+        "Di tempat lain ada gedung."
+      ],
+      "key": 1,
+      "explanation": "Kalimat menghubungkan data dengan batas simpulan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q058",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kata 'intervensi' dalam konteks program berarti ....",
+      "options": [
+        "tindakan atau upaya yang dilakukan",
+        "pendapat pembaca",
+        "alat ukur",
+        "hasil akhir saja"
+      ],
+      "key": 0,
+      "explanation": "Intervensi adalah tindakan terencana.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q059",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Klaim kausal yang kuat memerlukan ....",
+      "options": [
+        "satu pengamatan tanpa pembanding",
+        "judul menarik",
+        "opini penulis",
+        "bukti yang mampu menguji faktor penyebab"
+      ],
+      "key": 3,
+      "explanation": "Klaim sebab-akibat memerlukan desain bukti yang memadai.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q060",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Pernyataan fakta adalah ....",
+      "options": [
+        "Siswa pasti senang",
+        "Pada pekan keempat ada tujuh kantong",
+        "Program paling hebat",
+        "Kampanye sangat menarik"
+      ],
+      "key": 1,
+      "explanation": "Jumlah kantong merupakan data yang dinyatakan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q061",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kalimat pasif yang tepat adalah ....",
+      "options": [
+        "Tempat isi ulang disediakan sekolah.",
+        "Sekolah menyediakan tempat isi ulang.",
+        "Tim mengevaluasi program.",
+        "Siswa membawa botol."
+      ],
+      "key": 0,
+      "explanation": "Subjek menerima tindakan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q062",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Jika penulis menambah data kelompok kontrol, teks akan lebih kuat dalam ....",
+      "options": [
+        "mengubah jumlah pekan",
+        "menguji dugaan pengaruh program",
+        "menentukan warna poster",
+        "mengganti topik"
+      ],
+      "key": 1,
+      "explanation": "Kelompok kontrol membantu membandingkan perubahan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q063",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kata 'namun' memiliki fungsi ....",
+      "options": [
+        "urutan",
+        "pertentangan atau pembatasan",
+        "penambahan",
+        "tujuan"
+      ],
+      "key": 1,
+      "explanation": "Namun membatasi atau mempertentangkan gagasan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q064",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Sikap ilmiah yang ditunjukkan teks adalah ....",
+      "options": [
+        "mengabaikan variabel lain",
+        "tidak menyimpulkan melebihi bukti",
+        "memilih angka yang disukai",
+        "memastikan dugaan tanpa data"
+      ],
+      "key": 1,
+      "explanation": "Teks mengakui keterbatasan data.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q065",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Pernyataan yang tepat tentang 18 dan 7 adalah ....",
+      "options": [
+        "keduanya jumlah kelas",
+        "keduanya merupakan rata-rata kantong per hari",
+        "keduanya persentase",
+        "keduanya jumlah siswa"
+      ],
+      "key": 1,
+      "explanation": "Teks menyebut rata-rata kantong per hari.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q066",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Struktur penalaran teks bergerak dari ....",
+      "options": [
+        "khayalan menuju konflik",
+        "data menuju interpretasi terbatas",
+        "dialog menuju puisi",
+        "ajakan menuju iklan"
+      ],
+      "key": 1,
+      "explanation": "Teks menyajikan angka lalu memberi batas simpulan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q067",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Makna 'interpretasi' adalah ....",
+      "options": [
+        "penerjemahan bunyi",
+        "penghapusan",
+        "penafsiran",
+        "pengulangan"
+      ],
+      "key": 2,
+      "explanation": "Interpretasi berarti penafsiran.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q068",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Kesalahan berpikir jika menyatakan program pasti penyebab tunggal disebut ....",
+      "options": [
+        "perbandingan setara",
+        "pengurutan alfabetis",
+        "definisi operasional",
+        "kesimpulan kausal berlebihan"
+      ],
+      "key": 3,
+      "explanation": "Klaim sebab tunggal tidak didukung desain data.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q069",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Teks yang baik dalam menyajikan hasil evaluasi perlu ....",
+      "options": [
+        "menghapus angka",
+        "memastikan dugaan sejak awal",
+        "menyembunyikan faktor lain",
+        "menyebutkan data dan keterbatasannya"
+      ],
+      "key": 3,
+      "explanation": "Keterbatasan penting untuk transparansi.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q070",
+      "package": "SMP9_BI",
+      "type": "PG",
+      "stem": "Simpulan paling tepat adalah ....",
+      "options": [
+        "data tidak berguna",
+        "penurunan terlihat, tetapi kontribusi tiap kegiatan perlu diuji lebih lanjut",
+        "satu kegiatan pasti menyelesaikan masalah",
+        "tidak ada perubahan"
+      ],
+      "key": 1,
+      "explanation": "Simpulan sejalan dengan data dan keterbatasannya.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Pemahaman, analisis, dan evaluasi teks"
+    },
+    {
+      "id": "Q071",
+      "package": "SMP9_BI",
+      "type": "MCMA",
+      "stem": "Pilih pernyataan yang didukung data.",
+      "options": [
+        "Penurunan sebesar 11 kantong",
+        "Uji coba empat pekan",
+        "Satu faktor terbukti sebagai penyebab tunggal",
+        "Jumlah turun dari 18 ke 7"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Angka dan durasi disebutkan; sebab tunggal tidak terbukti.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q072",
+      "package": "SMP9_BI",
+      "type": "MCMA",
+      "stem": "Pilih simpulan yang tidak melampaui bukti.",
+      "options": [
+        "Terjadi penurunan selama program",
+        "Beberapa upaya berlangsung bersamaan",
+        "Kampanye pasti satu-satunya penyebab",
+        "Kontribusi tiap upaya perlu diuji"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Simpulan harus mempertimbangkan faktor yang berjalan bersamaan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q073",
+      "package": "SMP9_BI",
+      "type": "MCMA",
+      "stem": "Pilih tindakan evaluasi yang tepat.",
+      "options": [
+        "Mencatat kondisi sebelum dan sesudah",
+        "Mengumpulkan data pembanding",
+        "Mengabaikan variabel pengganggu",
+        "Mempertimbangkan faktor lain"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Tiga tindakan pertama memperkuat evaluasi.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q074",
+      "package": "SMP9_BI",
+      "type": "MCMA",
+      "stem": "Pilih ciri kalimat efektif.",
+      "options": [
+        "hemat kata",
+        "jelas strukturnya",
+        "menghindari pengulangan mubazir",
+        "selalu memakai istilah asing"
+      ],
+      "key": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kalimat efektif ringkas dan jelas.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q075",
+      "package": "SMP9_BI",
+      "type": "MCMA",
+      "stem": "Pilih informasi faktual.",
+      "options": [
+        "Jumlah pekan uji coba empat",
+        "Rata-rata pekan pertama 18 kantong",
+        "Program paling hebat",
+        "Pekan keempat 7 kantong"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Tiga pernyataan didukung angka dalam teks.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [],
+      "competency": "Evaluasi informasi multi-jawaban"
+    },
+    {
+      "id": "Q076",
+      "package": "SMP9_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah berdasarkan data.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [
+        "Uji coba berlangsung empat pekan.",
+        "Penurunan jumlah kantong adalah 11.",
+        "Pekan keempat mencatat 7 kantong.",
+        "Data membuktikan satu penyebab tunggal.",
+        "Beberapa kegiatan berjalan bersamaan."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q077",
+      "package": "SMP9_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang penalaran.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [
+        "Kejadian bersamaan belum otomatis membuktikan sebab-akibat.",
+        "Kelompok pembanding dapat membantu evaluasi.",
+        "Klaim harus sesuai kekuatan bukti.",
+        "Satu pengamatan selalu cukup untuk sebab tunggal.",
+        "Variabel lain perlu dipertimbangkan."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q078",
+      "package": "SMP9_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang bahasa.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [
+        "Kata 'namun' menyatakan pertentangan/pembatasan.",
+        "Kata 'intervensi' berarti upaya tindakan.",
+        "Kalimat efektif menghindari pemborosan.",
+        "Opini selalu dapat diverifikasi sebagai fakta.",
+        "Kata 'interpretasi' berarti penafsiran."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q079",
+      "package": "SMP9_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang evaluasi.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [
+        "Data sebelum dan sesudah berguna.",
+        "Kelompok kontrol dapat memperkuat analisis.",
+        "Faktor yang berjalan bersamaan perlu dicatat.",
+        "Keterbatasan data tidak perlu disebutkan.",
+        "Rata-rata merupakan ukuran pemusatan."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q080",
+      "package": "SMP9_BI",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang simpulan.",
+      "options": [],
+      "key": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Nilai setiap pernyataan berdasarkan informasi dan konsep yang telah disajikan.",
+      "passage": "Sebuah sekolah menguji program pengurangan sampah selama empat pekan. Pada pekan pertama terdapat rata-rata 18 kantong sampah plastik sekali pakai per hari. Pada pekan keempat jumlahnya turun menjadi 7 kantong. Selama program, sekolah menyediakan tempat isi ulang air dan mengadakan kampanye kelas. Karena beberapa kegiatan berlangsung bersamaan, data ini menunjukkan perubahan tetapi belum membuktikan satu kegiatan sebagai penyebab tunggal.",
+      "statements": [
+        "Terjadi penurunan selama program.",
+        "Penyebab tunggal sudah terbukti.",
+        "Kontribusi tiap kegiatan perlu diuji.",
+        "Angka 18 dan 7 menunjukkan rata-rata kantong per hari.",
+        "Simpulan harus melampaui data agar menarik."
+      ],
+      "competency": "Penilaian pernyataan Benar/Salah"
+    },
+    {
+      "id": "Q081",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Sebuah toko memiliki 15 buku. Sebanyak 7 buku terjual. Sisa buku adalah ....",
+      "options": [
+        "8",
+        "13",
+        "12",
+        "22"
+      ],
+      "key": 0,
+      "explanation": "Sisa = 15 − 7 = 8.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q082",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Nilai dari 30 ÷ 3 + 5 × 2 adalah ....",
+      "options": [
+        "7",
+        "20",
+        "40",
+        "15"
+      ],
+      "key": 1,
+      "explanation": "Kerjakan pembagian dan perkalian sebelum penjumlahan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q083",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "25% dari 140 adalah ....",
+      "options": [
+        "14",
+        "140",
+        "35",
+        "28"
+      ],
+      "key": 2,
+      "explanation": "25% sama dengan seperempat; seperempat dari bilangan tersebut adalah hasilnya.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q084",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Keliling persegi dengan sisi 11 cm adalah ....",
+      "options": [
+        "22",
+        "121",
+        "44",
+        "66"
+      ],
+      "key": 2,
+      "explanation": "Keliling persegi = 4 × sisi.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q085",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Volume kubus dengan rusuk 3 cm adalah .... cm³",
+      "options": [
+        "27",
+        "12",
+        "9",
+        "54"
+      ],
+      "key": 0,
+      "explanation": "Volume kubus = rusuk pangkat tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q086",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Rata-rata dari 5, 7, 9 adalah ....",
+      "options": [
+        "9",
+        "5",
+        "8",
+        "7"
+      ],
+      "key": 3,
+      "explanation": "Jumlah ketiga data dibagi tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q087",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Perbandingan 2:3 memiliki jumlah bagian 25. Bagian kedua adalah ....",
+      "options": [
+        "5",
+        "15",
+        "10",
+        "20"
+      ],
+      "key": 1,
+      "explanation": "Total 5 bagian; satu bagian 5, bagian kedua 15.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q088",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Jarak pada peta 4 cm dengan skala 1:50.000. Jarak sebenarnya adalah .... km",
+      "options": [
+        "2",
+        "20",
+        "0,2",
+        "200"
+      ],
+      "key": 0,
+      "explanation": "4 × 50.000 cm = 200.000 cm = 2 km.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q089",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Data 4, 6, 6, 8, 11. Modus data tersebut adalah ....",
+      "options": [
+        "11",
+        "4",
+        "8",
+        "6"
+      ],
+      "key": 3,
+      "explanation": "Modus adalah nilai yang paling sering muncul.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q090",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Peluang muncul angka genap pada sebuah dadu adalah ....",
+      "options": [
+        "1/3",
+        "2/3",
+        "1/6",
+        "1/2"
+      ],
+      "key": 3,
+      "explanation": "Tiga dari enam sisi bernilai genap, jadi 3/6 = 1/2.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q091",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Sebuah toko memiliki 35 buku. Sebanyak 11 buku terjual. Sisa buku adalah ....",
+      "options": [
+        "46",
+        "28",
+        "29",
+        "24"
+      ],
+      "key": 3,
+      "explanation": "Sisa = 35 − 11 = 24.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q092",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Nilai dari 54 ÷ 3 + 9 × 2 adalah ....",
+      "options": [
+        "72",
+        "11",
+        "36",
+        "27"
+      ],
+      "key": 2,
+      "explanation": "Kerjakan pembagian dan perkalian sebelum penjumlahan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q093",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "25% dari 60 adalah ....",
+      "options": [
+        "6",
+        "15",
+        "60",
+        "12"
+      ],
+      "key": 1,
+      "explanation": "25% sama dengan seperempat; seperempat dari bilangan tersebut adalah hasilnya.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q094",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Keliling persegi dengan sisi 7 cm adalah ....",
+      "options": [
+        "28",
+        "14",
+        "42",
+        "49"
+      ],
+      "key": 0,
+      "explanation": "Keliling persegi = 4 × sisi.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q095",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Volume kubus dengan rusuk 7 cm adalah .... cm³",
+      "options": [
+        "343",
+        "49",
+        "294",
+        "28"
+      ],
+      "key": 0,
+      "explanation": "Volume kubus = rusuk pangkat tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q096",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Rata-rata dari 9, 11, 13 adalah ....",
+      "options": [
+        "9",
+        "12",
+        "11",
+        "13"
+      ],
+      "key": 2,
+      "explanation": "Jumlah ketiga data dibagi tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q097",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Perbandingan 2:3 memiliki jumlah bagian 25. Bagian kedua adalah ....",
+      "options": [
+        "20",
+        "10",
+        "15",
+        "5"
+      ],
+      "key": 2,
+      "explanation": "Total 5 bagian; satu bagian 5, bagian kedua 15.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q098",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Jarak pada peta 4 cm dengan skala 1:50.000. Jarak sebenarnya adalah .... km",
+      "options": [
+        "2",
+        "20",
+        "200",
+        "0,2"
+      ],
+      "key": 0,
+      "explanation": "4 × 50.000 cm = 200.000 cm = 2 km.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q099",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Data 4, 6, 6, 8, 15. Modus data tersebut adalah ....",
+      "options": [
+        "15",
+        "8",
+        "6",
+        "4"
+      ],
+      "key": 2,
+      "explanation": "Modus adalah nilai yang paling sering muncul.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q100",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Peluang muncul angka genap pada sebuah dadu adalah ....",
+      "options": [
+        "2/3",
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "key": 3,
+      "explanation": "Tiga dari enam sisi bernilai genap, jadi 3/6 = 1/2.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q101",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Sebuah toko memiliki 15 buku. Sebanyak 7 buku terjual. Sisa buku adalah ....",
+      "options": [
+        "22",
+        "13",
+        "12",
+        "8"
+      ],
+      "key": 3,
+      "explanation": "Sisa = 15 − 7 = 8.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q102",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Nilai dari 30 ÷ 3 + 5 × 2 adalah ....",
+      "options": [
+        "40",
+        "7",
+        "20",
+        "15"
+      ],
+      "key": 2,
+      "explanation": "Kerjakan pembagian dan perkalian sebelum penjumlahan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q103",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "25% dari 140 adalah ....",
+      "options": [
+        "140",
+        "14",
+        "35",
+        "28"
+      ],
+      "key": 2,
+      "explanation": "25% sama dengan seperempat; seperempat dari bilangan tersebut adalah hasilnya.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q104",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Keliling persegi dengan sisi 11 cm adalah ....",
+      "options": [
+        "121",
+        "44",
+        "66",
+        "22"
+      ],
+      "key": 1,
+      "explanation": "Keliling persegi = 4 × sisi.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q105",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Volume kubus dengan rusuk 3 cm adalah .... cm³",
+      "options": [
+        "27",
+        "12",
+        "54",
+        "9"
+      ],
+      "key": 0,
+      "explanation": "Volume kubus = rusuk pangkat tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q106",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Rata-rata dari 5, 7, 9 adalah ....",
+      "options": [
+        "9",
+        "7",
+        "5",
+        "8"
+      ],
+      "key": 1,
+      "explanation": "Jumlah ketiga data dibagi tiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q107",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Perbandingan 2:3 memiliki jumlah bagian 25. Bagian kedua adalah ....",
+      "options": [
+        "20",
+        "5",
+        "10",
+        "15"
+      ],
+      "key": 3,
+      "explanation": "Total 5 bagian; satu bagian 5, bagian kedua 15.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q108",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Jarak pada peta 4 cm dengan skala 1:50.000. Jarak sebenarnya adalah .... km",
+      "options": [
+        "200",
+        "0,2",
+        "20",
+        "2"
+      ],
+      "key": 3,
+      "explanation": "4 × 50.000 cm = 200.000 cm = 2 km.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q109",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Data 4, 6, 6, 8, 11. Modus data tersebut adalah ....",
+      "options": [
+        "6",
+        "8",
+        "11",
+        "4"
+      ],
+      "key": 0,
+      "explanation": "Modus adalah nilai yang paling sering muncul.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q110",
+      "package": "SD6_MAT",
+      "type": "PG",
+      "stem": "Peluang muncul angka genap pada sebuah dadu adalah ....",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/6",
+        "2/3"
+      ],
+      "key": 0,
+      "explanation": "Tiga dari enam sisi bernilai genap, jadi 3/6 = 1/2.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q111",
+      "package": "SD6_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua pecahan yang senilai dengan 1/2.",
+      "options": [
+        "5/10",
+        "4/6",
+        "2/4",
+        "3/6"
+      ],
+      "key": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Pecahan senilai diperoleh dengan mengalikan pembilang dan penyebut dengan bilangan sama.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q112",
+      "package": "SD6_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua bilangan kelipatan 6.",
+      "options": [
+        "18",
+        "42",
+        "24",
+        "28"
+      ],
+      "key": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kelipatan 6 habis dibagi 6.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q113",
+      "package": "SD6_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua pernyataan benar tentang 25% dari 80.",
+      "options": [
+        "20",
+        "seperempat dari 80",
+        "25",
+        "80 dibagi 4"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "25% = 1/4, sehingga nilainya 20.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q114",
+      "package": "SD6_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua bangun yang memiliki simetri lipat.",
+      "options": [
+        "segitiga sama sisi",
+        "persegi",
+        "segitiga sembarang",
+        "persegi panjang"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Ketiga bangun pertama memiliki simetri lipat.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q115",
+      "package": "SD6_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua data dengan median 6.",
+      "options": [
+        "1,4,8,9,10",
+        "4,6,6,8,9",
+        "6,6,7,8,9",
+        "2,5,6,7,10"
+      ],
+      "key": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Median lima data adalah data ketiga setelah diurutkan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q116",
+      "package": "SD6_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang pecahan dan persen.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "1/2 = 0,5.",
+        "25% = 1/4.",
+        "3/4 lebih kecil dari 1/2.",
+        "2/3 lebih besar dari 1/2.",
+        "0,2 = 1/5."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q117",
+      "package": "SD6_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang bangun datar.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Persegi memiliki empat sisi sama panjang.",
+        "Jumlah sudut segitiga 180°.",
+        "Lingkaran memiliki empat titik sudut.",
+        "Persegi panjang memiliki dua pasang sisi berhadapan sama panjang.",
+        "Belah ketupat memiliki semua sisi sama panjang."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q118",
+      "package": "SD6_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang statistika.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Median adalah nilai tengah data terurut.",
+        "Modus adalah nilai yang paling sering muncul.",
+        "Rata-rata = jumlah data dibagi banyak data.",
+        "Jangkauan = maksimum dikurangi minimum.",
+        "Median selalu sama dengan rata-rata."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q119",
+      "package": "SD6_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang perbandingan.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Rasio 2:3 terdiri atas lima bagian.",
+        "Rasio 4:8 setara 1:2.",
+        "Skala 1:100 berarti 1 cm mewakili 100 cm.",
+        "Rasio 3:5 selalu memiliki selisih satuan 2.",
+        "Mengalikan kedua bagian dengan bilangan sama menghasilkan rasio senilai."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q120",
+      "package": "SD6_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang peluang.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Peluang kejadian mustahil adalah 0.",
+        "Peluang kejadian pasti adalah 1.",
+        "Peluang berada antara 0 dan 1.",
+        "2 hasil menguntungkan dari 8 hasil setara memberi peluang 1/4.",
+        "Peluang 3/2 mungkin terjadi."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q121",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 4x − 3 = 9, nilai x adalah ....",
+      "options": [
+        "12",
+        "3",
+        "9",
+        "6"
+      ],
+      "key": 1,
+      "explanation": "4x = 4n, sehingga x = 3.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q122",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Suku ke-8 barisan aritmetika dengan suku pertama 5 dan beda 3 adalah ....",
+      "options": [
+        "26",
+        "29",
+        "13",
+        "23"
+      ],
+      "key": 0,
+      "explanation": "Un = a + (n−1)b; U8 = a + 7b.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q123",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Nilai f(7) jika f(x)=2x+5 adalah ....",
+      "options": [
+        "12",
+        "9",
+        "14",
+        "19"
+      ],
+      "key": 3,
+      "explanation": "Substitusi x dengan nilai yang diberikan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q124",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Diskriminan x² − 6x + 9 = 0 adalah ....",
+      "options": [
+        "81",
+        "72",
+        "0",
+        "-30"
+      ],
+      "key": 2,
+      "explanation": "D = b² − 4ac.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q125",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Luas lingkaran berjari-jari 7 cm (π=22/7) adalah .... cm²",
+      "options": [
+        "44",
+        "49",
+        "154",
+        "308"
+      ],
+      "key": 2,
+      "explanation": "L = πr² = 22/7 × 49 = 154.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q126",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 30% suatu bilangan adalah 15, bilangan tersebut adalah ....",
+      "options": [
+        "15",
+        "150",
+        "45",
+        "50"
+      ],
+      "key": 3,
+      "explanation": "Bilangan = bagian ÷ 0,3.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q127",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Gradien garis y = −2x + 7 adalah ....",
+      "options": [
+        "−7",
+        "2",
+        "7",
+        "−2"
+      ],
+      "key": 3,
+      "explanation": "Pada y=mx+c, gradien adalah koefisien x.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q128",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm. Hipotenusanya .... cm",
+      "options": [
+        "14",
+        "10",
+        "8",
+        "12"
+      ],
+      "key": 1,
+      "explanation": "√(6²+8²)=√100=10.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q129",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Akar-akar persamaan x² − 7x + 12 = 0 adalah ....",
+      "options": [
+        "2 dan 6",
+        "1 dan 12",
+        "3 dan 4",
+        "−3 dan −4"
+      ],
+      "key": 2,
+      "explanation": "Faktorisasi (x−3)(x−4)=0.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q130",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Peluang jumlah dua dadu sama dengan 7 adalah ....",
+      "options": [
+        "1/9",
+        "1/12",
+        "1/6",
+        "7/36"
+      ],
+      "key": 2,
+      "explanation": "Ada enam pasangan dari 36 kemungkinan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q131",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 4x − 7 = 21, nilai x adalah ....",
+      "options": [
+        "28",
+        "7",
+        "21",
+        "14"
+      ],
+      "key": 1,
+      "explanation": "4x = 4n, sehingga x = 7.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q132",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Suku ke-8 barisan aritmetika dengan suku pertama 9 dan beda 3 adalah ....",
+      "options": [
+        "17",
+        "27",
+        "33",
+        "30"
+      ],
+      "key": 3,
+      "explanation": "Un = a + (n−1)b; U8 = a + 7b.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q133",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Nilai f(3) jika f(x)=2x+5 adalah ....",
+      "options": [
+        "8",
+        "6",
+        "1",
+        "11"
+      ],
+      "key": 3,
+      "explanation": "Substitusi x dengan nilai yang diberikan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q134",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Diskriminan x² − 6x + 5 = 0 adalah ....",
+      "options": [
+        "16",
+        "25",
+        "56",
+        "-14"
+      ],
+      "key": 0,
+      "explanation": "D = b² − 4ac.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q135",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Luas lingkaran berjari-jari 7 cm (π=22/7) adalah .... cm²",
+      "options": [
+        "308",
+        "44",
+        "154",
+        "49"
+      ],
+      "key": 2,
+      "explanation": "L = πr² = 22/7 × 49 = 154.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q136",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 30% suatu bilangan adalah 27, bilangan tersebut adalah ....",
+      "options": [
+        "90",
+        "57",
+        "270",
+        "27"
+      ],
+      "key": 0,
+      "explanation": "Bilangan = bagian ÷ 0,3.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q137",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Gradien garis y = −2x + 7 adalah ....",
+      "options": [
+        "−7",
+        "7",
+        "−2",
+        "2"
+      ],
+      "key": 2,
+      "explanation": "Pada y=mx+c, gradien adalah koefisien x.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q138",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm. Hipotenusanya .... cm",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "14"
+      ],
+      "key": 0,
+      "explanation": "√(6²+8²)=√100=10.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q139",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Akar-akar persamaan x² − 7x + 12 = 0 adalah ....",
+      "options": [
+        "−3 dan −4",
+        "2 dan 6",
+        "1 dan 12",
+        "3 dan 4"
+      ],
+      "key": 3,
+      "explanation": "Faktorisasi (x−3)(x−4)=0.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q140",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Peluang jumlah dua dadu sama dengan 7 adalah ....",
+      "options": [
+        "1/12",
+        "1/9",
+        "1/6",
+        "7/36"
+      ],
+      "key": 2,
+      "explanation": "Ada enam pasangan dari 36 kemungkinan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q141",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 4x − 3 = 9, nilai x adalah ....",
+      "options": [
+        "6",
+        "12",
+        "3",
+        "9"
+      ],
+      "key": 2,
+      "explanation": "4x = 4n, sehingga x = 3.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q142",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Suku ke-8 barisan aritmetika dengan suku pertama 5 dan beda 3 adalah ....",
+      "options": [
+        "13",
+        "26",
+        "23",
+        "29"
+      ],
+      "key": 1,
+      "explanation": "Un = a + (n−1)b; U8 = a + 7b.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q143",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Nilai f(7) jika f(x)=2x+5 adalah ....",
+      "options": [
+        "9",
+        "12",
+        "14",
+        "19"
+      ],
+      "key": 3,
+      "explanation": "Substitusi x dengan nilai yang diberikan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q144",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Diskriminan x² − 6x + 9 = 0 adalah ....",
+      "options": [
+        "81",
+        "72",
+        "-30",
+        "0"
+      ],
+      "key": 3,
+      "explanation": "D = b² − 4ac.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q145",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Luas lingkaran berjari-jari 7 cm (π=22/7) adalah .... cm²",
+      "options": [
+        "49",
+        "308",
+        "44",
+        "154"
+      ],
+      "key": 3,
+      "explanation": "L = πr² = 22/7 × 49 = 154.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q146",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Jika 30% suatu bilangan adalah 15, bilangan tersebut adalah ....",
+      "options": [
+        "15",
+        "50",
+        "150",
+        "45"
+      ],
+      "key": 1,
+      "explanation": "Bilangan = bagian ÷ 0,3.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q147",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Gradien garis y = −2x + 7 adalah ....",
+      "options": [
+        "7",
+        "2",
+        "−7",
+        "−2"
+      ],
+      "key": 3,
+      "explanation": "Pada y=mx+c, gradien adalah koefisien x.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q148",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm. Hipotenusanya .... cm",
+      "options": [
+        "12",
+        "8",
+        "14",
+        "10"
+      ],
+      "key": 3,
+      "explanation": "√(6²+8²)=√100=10.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q149",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Akar-akar persamaan x² − 7x + 12 = 0 adalah ....",
+      "options": [
+        "2 dan 6",
+        "3 dan 4",
+        "−3 dan −4",
+        "1 dan 12"
+      ],
+      "key": 1,
+      "explanation": "Faktorisasi (x−3)(x−4)=0.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q150",
+      "package": "SMP9_MAT",
+      "type": "PG",
+      "stem": "Peluang jumlah dua dadu sama dengan 7 adalah ....",
+      "options": [
+        "1/9",
+        "7/36",
+        "1/6",
+        "1/12"
+      ],
+      "key": 2,
+      "explanation": "Ada enam pasangan dari 36 kemungkinan.",
+      "passage": null,
+      "statements": [],
+      "competency": "Numerasi dan pemecahan masalah"
+    },
+    {
+      "id": "Q151",
+      "package": "SMP9_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua bentuk yang ekuivalen dengan 2(x+3).",
+      "options": [
+        "2x+2×3",
+        "x+x+6",
+        "2x+3",
+        "2x+6"
+      ],
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Sifat distributif menghasilkan 2x+6.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q152",
+      "package": "SMP9_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua akar dari x²−5x+6=0.",
+      "options": [
+        "2",
+        "1",
+        "6",
+        "3"
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "explanation": "Faktorisasi (x−2)(x−3)=0.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q153",
+      "package": "SMP9_MAT",
+      "type": "MCMA",
+      "stem": "Pilih pernyataan benar tentang y=3x−4.",
+      "options": [
+        "gradien −4",
+        "gradien 3",
+        "garis naik dari kiri ke kanan",
+        "titik potong sumbu-y −4"
+      ],
+      "key": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Bentuk y=mx+c memiliki gradien m.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q154",
+      "package": "SMP9_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua bentuk yang setara dengan 1/2.",
+      "options": [
+        "0,5",
+        "3/6",
+        "4/8",
+        "5/8"
+      ],
+      "key": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Nilainya sama dengan 0,5.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q155",
+      "package": "SMP9_MAT",
+      "type": "MCMA",
+      "stem": "Pilih semua kelompok panjang sisi yang dapat membentuk segitiga.",
+      "options": [
+        "3,4,5",
+        "1,2,3",
+        "5,5,8",
+        "2,3,6"
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "explanation": "Jumlah dua sisi harus lebih besar daripada sisi ketiga.",
+      "passage": null,
+      "statements": [],
+      "competency": "Penalaran numerasi multi-jawaban"
+    },
+    {
+      "id": "Q156",
+      "package": "SMP9_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang aljabar.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "2(x+3)=2x+6.",
+        "3x+2x=5x.",
+        "(a+b)²=a²+b² untuk semua a,b.",
+        "Jika 2x=10, x=5.",
+        "x²−9=(x−3)(x+3)."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q157",
+      "package": "SMP9_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang fungsi linear.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Pada y=2x+5 gradiennya 2.",
+        "Titik potong sumbu-y adalah 5.",
+        "Grafik fungsi linear berupa garis lurus.",
+        "Gradien negatif berarti garis naik ke kanan.",
+        "Jika x naik 1, y naik 2."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q158",
+      "package": "SMP9_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang geometri.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Jumlah sudut segitiga 180°.",
+        "Hipotenusa berhadapan dengan sudut siku-siku.",
+        "Luas lingkaran adalah 2πr.",
+        "Kesebangunan mempertahankan rasio sisi bersesuaian.",
+        "Volume kubus s³."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q159",
+      "package": "SMP9_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang statistika.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Rata-rata peka terhadap nilai ekstrem.",
+        "Median relatif tahan terhadap nilai ekstrem.",
+        "Modus adalah nilai berfrekuensi tertinggi.",
+        "Jangkauan = maksimum dikurangi minimum.",
+        "Rata-rata selalu salah satu data."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    },
+    {
+      "id": "Q160",
+      "package": "SMP9_MAT",
+      "type": "KATEGORI",
+      "stem": "Tentukan Benar atau Salah tentang peluang.",
+      "options": [],
+      "key": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "explanation": "Gunakan definisi dan konsep matematika untuk menilai setiap pernyataan.",
+      "passage": null,
+      "statements": [
+        "Peluang mustahil 0.",
+        "Peluang pasti 1.",
+        "Jumlah peluang seluruh hasil lengkap adalah 1.",
+        "Peluang negatif mungkin terjadi.",
+        "Dua dadu memiliki 36 pasangan hasil."
+      ],
+      "competency": "Penalaran numerasi Benar/Salah"
+    }
+  ]
+}
