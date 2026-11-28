@@ -19,14 +19,14 @@ async function importBank(){
  try{
   const data=JSON.parse(await f.text()),list=data.packages;
   if(!Array.isArray(list)||list.length!==160)throw Error("Bank soal harus berisi 160 soal. File yang dipilih berisi "+(list?.length??0)+".");
-  let total=0,skipped=0,done=0;const batchSize=4,batches=Math.ceil(list.length/batchSize);
+  let total=0,updated=0,skipped=0,done=0;const batchSize=4,batches=Math.ceil(list.length/batchSize);
   for(let i=0;i<list.length;i+=batchSize){
    const batch=list.slice(i,i+batchSize),r=await call("adminImport",{pin:pin(),questions:batch});
-   total+=Number(r.inserted||0);skipped+=Number(r.skipped||0);done+=batch.length;
+   total+=Number(r.inserted||0);updated+=Number(r.updated||0);skipped+=Number(r.skipped||0);done+=batch.length;
    const pct=Math.round(done/list.length*100);bar.style.width=pct+"%";
-   status.textContent=`Memproses ${done} dari ${list.length} soal (${pct}%) • berhasil ditambahkan ${total} • dilewati ${skipped}`;
+   status.textContent=`Memproses ${done} dari ${list.length} soal (${pct}%) • ditambahkan ${total} • diperbarui ${updated} • dilewati ${skipped}`;
   }
-  status.textContent=`SELESAI — ${total} soal baru ditambahkan, ${skipped} soal dilewati. Total diproses: ${done}.`;
+  status.textContent=`SELESAI — ${total} soal baru ditambahkan, ${updated} soal diperbarui, ${skipped} soal dilewati. Total diproses: ${done}.`;
   status.style.color="#087f67";alert(status.textContent);
  }catch(e){status.textContent="GAGAL — "+e.message;status.style.color="#c62828";alert(status.textContent)}
  finally{btn.disabled=false}
@@ -34,5 +34,5 @@ async function importBank(){
 async function createSession(){try{let r=await call("adminCreate",{pin:pin(),title:document.getElementById("title").value,accessCode:document.getElementById("code").value,package:document.getElementById("pkg").value,duration:document.getElementById("duration").value});alert(r.message);refresh()}catch(e){alert(e.message)}}
 async function closeSession(id){if(!confirm("Tutup sesi ini?"))return;try{let r=await call("adminClose",{pin:pin(),sessionId:id});alert(r.message);refresh()}catch(e){alert(e.message)}}
 async function release(id){try{let r=await call("adminRelease",{pin:pin(),sessionId:id});alert(r.message);refresh()}catch(e){alert(e.message)}}
-async function results(id){try{let r=await call("adminResults",{pin:pin(),sessionId:id}),p=r.participants;document.getElementById("results").innerHTML="<h3>Hasil peserta</h3>"+p.map(x=>`<p>${x.name} — ${x.status} — nilai ${Number(x.score).toFixed(2)} (${x.correct}/${x.total})</p>`).join("")+"<h3>Kunci & pembahasan (admin)</h3>"+r.bank.map(q=>`<details><summary>${q.id} • ${q.stem}</summary><p>Kunci: ${JSON.stringify(q.key)}</p><p>${q.explanation}</p></details>`).join("");}catch(e){alert(e.message)}}
+async function results(id){try{let r=await call("adminResults",{pin:pin(),sessionId:id}),p=r.participants;document.getElementById("results").innerHTML="<h3>Data hasil peserta (khusus admin)</h3>"+p.map(x=>`<details><summary>${x.name} — ${x.status} — nilai ${Number(x.score).toFixed(2)} (${x.correct}/${x.total})</summary><p><b>Jawaban peserta:</b></p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${JSON.stringify(JSON.parse(x.answers||"{}"),null,2)}</pre></details>`).join("")+"<h3>Kunci & pembahasan (admin)</h3>"+(r.session.status==="CLOSED"?r.bank.map(q=>`<details><summary>${q.id} • ${q.stem}</summary><p>Kunci: ${JSON.stringify(q.key)}</p><p>${q.explanation}</p></details>`).join(""):"<p>Sesi masih terbuka. Tutup sesi untuk melihat kunci dan pembahasan.</p>");}catch(e){alert(e.message)}}
 </script></body></html>
