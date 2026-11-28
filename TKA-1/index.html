@@ -33,7 +33,7 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 <section id="result" class="panel hidden"><h1>Simulasi Selesai</h1><p id="resultName"></p><div style="font-size:48px;font-weight:850;color:var(--teal)" id="score">—</div><p id="resultDetail"></p><div class="notice">Kunci jawaban dan pembahasan belum ditampilkan. Admin akan membukanya setelah sesi ujian ditutup.</div></section>
 </main>
 <script>
-const API="GAS_WEB_APP_URL";
+const API="https://script.google.com/macros/s/AKfycbzCpyiA26okxL76CJ2f9DIbMNiNpkQ1BubBd4NRElOEwT97so6qd8dK8CEQy-ld-8RP/exec";
 let exam=null,answers={},idx=0,deadline=0,tick=null;
 function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App belum dikonfigurasi."));return}
  const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{cleanup();reject(Error("Server tidak merespons. Periksa koneksi."))},18000);
