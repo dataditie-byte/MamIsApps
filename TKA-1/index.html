@@ -19,6 +19,34 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 .notice{padding:12px;background:#fff5e9;border-left:4px solid var(--orange);border-radius:8px}.success{background:#e9f8f4;border-left-color:var(--teal)}
 @media(max-width:600px){.grid{grid-template-columns:1fr}header img{width:64px}main{margin:14px auto}.panel{padding:16px}}
 </style></head><body>
+<script>
+/* TKA MAM IS — one-time cleanup of this app's old cache only.
+   Other Sanggar Mam Is apps and their service workers are not touched. */
+(async function cleanLegacyTkaCache(){
+  const marker = "tka_mamis_cache_cleanup_20261129";
+  try {
+    if (sessionStorage.getItem(marker)) return;
+    sessionStorage.setItem(marker, "done");
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.filter(reg => {
+        const scope = new URL(reg.scope);
+        return scope.origin === location.origin &&
+          (scope.pathname === "/TKA-1/" || scope.pathname.startsWith("/TKA-1/"));
+      }).map(reg => reg.unregister()));
+    }
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(key => /tka[-_]?mamis/i.test(key)).map(key => caches.delete(key)));
+    }
+    // Reload once so the next document is fetched without the old TKA service worker/cache.
+    location.reload();
+  } catch (err) {
+    console.warn("Pembersihan cache TKA tidak selesai:", err);
+  }
+})();
+</script>
+
 <header><img src="assets/logo-mam-is.png" alt="Logo Sanggar Belajar Mam Is"><div><b>TKA MAM IS</b><small>Simulasi Tes Kemampuan Akademik</small></div></header>
 <main>
 <section id="login" class="panel"><h1>Selamat Datang</h1><p class="muted">Simulasi untuk Kelas VI SD dan Kelas IX SMP. Pastikan koneksi internet stabil selama ujian.</p>
@@ -39,7 +67,7 @@ let exam=null,answers={},idx=0,deadline=0,tick=null;
 function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App belum dikonfigurasi."));return}
  const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{cleanup();reject(Error("Server tidak merespons. Periksa koneksi."))},18000);
  function cleanup(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{cleanup();r&&r.ok?resolve(r):reject(Error(r?.error||"Permintaan gagal"))};
- s.onerror=()=>{cleanup();reject(Error("Gagal menghubungi server"))};
+ s.onerror=()=>{cleanup();reject(Error("Gagal menghubungi server. Periksa URL Web App Apps Script pada konfigurasi API dan pastikan deployment dapat diakses."))};
  const payload=encodeURIComponent(JSON.stringify(data));s.src=API+"?action="+encodeURIComponent(action)+"&data="+payload+"&callback="+cb;document.body.appendChild(s)
  })}
 function pkg(){return document.getElementById("grade").value+"_"+document.getElementById("subject").value}
@@ -61,5 +89,6 @@ function chooseCat(i,v){let q=exam.questions[idx],a=answers[q.id]||{};if(v==="")
 function move(d){idx=Math.max(0,Math.min(exam.questions.length-1,idx+d));render()}function goto(i){idx=i;render()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function submitExam(auto=false){if(!exam)return;if(!auto&&!confirm("Kirim jawaban sekarang? Jawaban tidak dapat diubah setelah dikirim."))return;document.getElementById("submit").disabled=true;try{await api("submit",{token:exam.token,answers,auto});clearInterval(tick);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");exam=null}catch(e){alert(e.message);document.getElementById("submit").disabled=false}}
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Service worker TKA lama sengaja tidak didaftarkan lagi agar halaman ujian
+// selalu mengambil versi terbaru dan tidak memakai cache lama.
 </script><link rel="manifest" href="manifest.json"></body></html>
