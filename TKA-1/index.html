@@ -23,25 +23,31 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 /* TKA MAM IS — one-time cleanup of this app's old cache only.
    Other Sanggar Mam Is apps and their service workers are not touched. */
 (async function cleanLegacyTkaCache(){
-  const marker = "tka_mamis_cache_cleanup_20261129";
+  const marker = "tka_mamis_cache_cleanup_20261129_v2";
   try {
-    if (sessionStorage.getItem(marker)) return;
-    sessionStorage.setItem(marker, "done");
+    if (sessionStorage.getItem(marker) === "done") return;
+    let changed = false;
     if ("serviceWorker" in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.filter(reg => {
+      const ownRegs = regs.filter(reg => {
         const scope = new URL(reg.scope);
         return scope.origin === location.origin &&
           (scope.pathname === "/TKA-1/" || scope.pathname.startsWith("/TKA-1/"));
-      }).map(reg => reg.unregister()));
+      });
+      const results = await Promise.all(ownRegs.map(reg => reg.unregister()));
+      changed = changed || results.some(Boolean);
     }
     if ("caches" in window) {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(key => /tka[-_]?mamis/i.test(key)).map(key => caches.delete(key)));
+      const ownCaches = keys.filter(key => /tka[-_]?mamis/i.test(key));
+      const results = await Promise.all(ownCaches.map(key => caches.delete(key)));
+      changed = changed || results.some(Boolean);
     }
-    // Reload once so the next document is fetched without the old TKA service worker/cache.
-    location.reload();
+    sessionStorage.setItem(marker, "done");
+    // Reload only when an old TKA worker/cache was actually removed.
+    if (changed) location.reload();
   } catch (err) {
+    // Do not set the marker on failure; the next page load can retry safely.
     console.warn("Pembersihan cache TKA tidak selesai:", err);
   }
 })();
@@ -63,19 +69,26 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 </main>
 <script>
 const API="https://script.google.com/macros/s/AKfycbzCpyiA26okxL76CJ2f9DIbMNiNpkQ1BubBd4NRElOEwT97so6qd8dK8CEQy-ld-8RP/exec";
-let exam=null,answers={},idx=0,deadline=0,tick=null;
-function api(action,data={}){return new Promise((resolve,reject)=>{if(API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App belum dikonfigurasi."));return}
- const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{cleanup();reject(Error("Server tidak merespons. Periksa koneksi."))},18000);
- function cleanup(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{cleanup();r&&r.ok?resolve(r):reject(Error(r?.error||"Permintaan gagal"))};
- s.onerror=()=>{cleanup();reject(Error("Gagal menghubungi server. Periksa URL Web App Apps Script pada konfigurasi API dan pastikan deployment dapat diakses."))};
- const payload=encodeURIComponent(JSON.stringify(data));s.src=API+"?action="+encodeURIComponent(action)+"&data="+payload+"&callback="+cb;document.body.appendChild(s)
+let exam=null,answers={},idx=0,deadline=0,tick=null,submitting=false;
+function api(action,data={}){return new Promise((resolve,reject)=>{
+ if(!API||API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App TKA belum dikonfigurasi."));return}
+ const cb="tkaCb_"+Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const s=document.createElement("script");s.async=true;
+ let settled=false;
+ const t=setTimeout(()=>finish(Error("Server tidak merespons dalam 25 detik. Periksa koneksi internet dan akses deployment Apps Script.")),25000);
+ function finish(err,result){if(settled)return;settled=true;clearTimeout(t);try{delete window[cb]}catch(_){}s.remove();err?reject(err):resolve(result)}
+ window[cb]=r=>{if(!r||typeof r!=="object"){finish(Error("Respons server tidak valid."));return}if(r.ok===true)finish(null,r);else finish(Error(r.error||"Permintaan ke server ditolak."))};
+ s.onerror=()=>finish(Error("Tidak dapat memuat respons Apps Script. Pastikan URL deployment benar dan akses Web App disetel agar dapat diakses oleh peserta."));
+ const separator=API.includes("?")?"&":"?";
+ s.src=API+separator+"action="+encodeURIComponent(action)+"&data="+encodeURIComponent(JSON.stringify(data))+"&callback="+encodeURIComponent(cb);
+ document.head.appendChild(s);
  })}
 function pkg(){return document.getElementById("grade").value+"_"+document.getElementById("subject").value}
 function showRules(){const name=document.getElementById("name").value.trim(),code=document.getElementById("access").value.trim();if(!name||!code){msg("Isi nama dan kode akses terlebih dahulu.");return}document.getElementById("login").classList.add("hidden");document.getElementById("rules").classList.remove("hidden");document.getElementById("readyCheck").checked=false;document.getElementById("confirmStart").disabled=true;document.getElementById("readyCheck").onchange=e=>document.getElementById("confirmStart").disabled=!e.target.checked}
 function backToLogin(){document.getElementById("rules").classList.add("hidden");document.getElementById("login").classList.remove("hidden")}
 async function startExam(){const rulesMsg=document.getElementById("rulesMsg");if(!document.getElementById("readyCheck").checked){rulesMsg.textContent="Centang pernyataan kesiapan sebelum memulai.";return}const name=document.getElementById("name").value.trim(),code=document.getElementById("access").value.trim();if(!name||!code){rulesMsg.textContent="Nama peserta atau kode akses belum diisi. Silakan kembali dan lengkapi data.";return}
  const b=document.getElementById("confirmStart")||document.getElementById("start");if(!b){rulesMsg.textContent="Tombol mulai tidak ditemukan. Muat ulang halaman.";return}b.disabled=true;rulesMsg.textContent="Menghubungkan ke sesi ujian...";
- try{const r=await api("start",{name,package:pkg(),accessCode:code});exam=r.exam||r;if(!exam.questions||!exam.durationMinutes||!exam.token)throw Error("Respons sesi dari server belum lengkap. Periksa backend Code.gs dan deploy versi terbaru.");answers={};idx=0;deadline=Date.now()+exam.durationMinutes*60000;document.getElementById("login").classList.add("hidden");document.getElementById("rules").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examTitle").textContent=exam.title;document.getElementById("participant").textContent=name+" • "+exam.packageLabel;render();tick=setInterval(clock,1000);clock()}catch(e){rulesMsg.textContent="Belum dapat memulai ujian: "+e.message}finally{b.disabled=false}}
+ try{const r=await api("start",{name,package:pkg(),accessCode:code});exam=r.exam||r;if(!exam.questions||!exam.durationMinutes||!exam.token)throw Error("Respons sesi dari server belum lengkap. Periksa backend Code.gs dan deploy versi terbaru.");answers={};idx=0;submitting=false;deadline=Date.now()+exam.durationMinutes*60000;document.getElementById("login").classList.add("hidden");document.getElementById("rules").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examTitle").textContent=exam.title;document.getElementById("participant").textContent=name+" • "+exam.packageLabel;render();tick=setInterval(clock,1000);clock()}catch(e){rulesMsg.textContent="Belum dapat memulai ujian: "+e.message}finally{b.disabled=false}}
 function msg(t){document.getElementById("loginMsg").textContent=t}
 function clock(){let left=Math.max(0,deadline-Date.now()),sec=Math.floor(left/1000);document.getElementById("timer").textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":");if(left<=0){clearInterval(tick);submitExam(true)}}
 function render(){let q=exam.questions[idx];document.getElementById("counter").textContent=`Soal ${idx+1} dari ${exam.questions.length}`;document.getElementById("qtype").textContent=q.type==="PG"?"Pilihan Ganda":q.type==="MCMA"?"Pilihan Ganda Kompleks":"Kategori Benar/Salah";document.getElementById("bar").style.width=((idx+1)/exam.questions.length*100)+"%";
@@ -88,7 +101,24 @@ function choose(i,t){let q=exam.questions[idx];if(t==="PG")answers[q.id]=i;else{
 function chooseCat(i,v){let q=exam.questions[idx],a=answers[q.id]||{};if(v==="")delete a[i];else a[i]=v==="true";answers[q.id]=a;render()}
 function move(d){idx=Math.max(0,Math.min(exam.questions.length-1,idx+d));render()}function goto(i){idx=i;render()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function submitExam(auto=false){if(!exam)return;if(!auto&&!confirm("Kirim jawaban sekarang? Jawaban tidak dapat diubah setelah dikirim."))return;document.getElementById("submit").disabled=true;try{await api("submit",{token:exam.token,answers,auto});clearInterval(tick);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");exam=null}catch(e){alert(e.message);document.getElementById("submit").disabled=false}}
+async function submitExam(auto=false){
+ if(!exam||submitting)return;
+ if(!auto&&!confirm("Kirim jawaban sekarang? Jawaban tidak dapat diubah setelah dikirim."))return;
+ submitting=true;
+ const submitButton=document.getElementById("submit");
+ if(submitButton)submitButton.disabled=true;
+ try{
+  await api("submit",{token:exam.token,answers,auto});
+  clearInterval(tick);tick=null;
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  exam=null;
+ }catch(e){
+  alert("Jawaban belum berhasil dikirim. Jangan tutup halaman ujian. Coba kirim kembali.\n\n"+e.message);
+  if(submitButton)submitButton.disabled=false;
+  submitting=false;
+ }
+}
 // Service worker TKA lama sengaja tidak didaftarkan lagi agar halaman ujian
 // selalu mengambil versi terbaru dan tidak memakai cache lama.
 </script><link rel="manifest" href="manifest.json"></body></html>
