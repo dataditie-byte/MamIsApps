@@ -3,7 +3,7 @@
 <header><img src="assets/logo-mam-is.png"><div><h1>TKA Mam Is — Admin</h1><div class="muted">Pengelolaan sesi, bank soal, hasil, dan pembahasan</div></div></header><main>
 <div class="box"><label>PIN Admin</label><input id="pin" type="password" placeholder="PIN admin"><button onclick="refresh()">Hubungkan / Muat Data</button><span id="status" class="muted"></span></div>
 <div class="box"><h2>1. Impor Bank Soal</h2><p class="muted">Pilih file bank-soal/questions.json dari paket aplikasi. Kunci dan pembahasan disimpan di server, tidak dikirim ke layar peserta.</p><input id="bankfile" type="file" accept=".json"><button id="importBtn" class="teal" onclick="importBank()">Impor Bank Soal</button>
-<div id="importStatus" class="muted" role="status" aria-live="polite" style="margin-top:10px">Belum ada proses impor.</div>
+<div id="importStatus" class="muted" role="status" aria-live="polite" style="margin-top:10px">Belum ada proses impor.</div><button type="button" onclick="checkBankCounts()" style="margin-top:8px">Periksa Kelengkapan 4 Paket</button><div id="bankCounts" class="muted" style="margin-top:8px"></div>
 <div style="height:10px;background:#e7edf3;border-radius:20px;overflow:hidden;margin-top:8px"><div id="importBar" style="height:100%;width:0%;background:#00a6a6;transition:width .2s"></div></div></div>
 <div class="box"><h2>Ekspor Soal dan Pembahasan</h2><p class="muted">Pilih paket untuk membuka dokumen siap cetak. Pada dialog cetak browser, pilih “Save as PDF / Simpan sebagai PDF”. Dokumen ini khusus admin/pengajar.</p>
 <div class="row"><button onclick="exportPDF('SD6_BI')">PDF Kelas VI — B. Indonesia</button><button onclick="exportPDF('SD6_MAT')">PDF Kelas VI — Matematika</button><button onclick="exportPDF('SMP9_BI')">PDF Kelas IX — B. Indonesia</button><button onclick="exportPDF('SMP9_MAT')">PDF Kelas IX — Matematika</button></div></div>
@@ -29,10 +29,11 @@ async function importBank(){
    status.textContent=`Memproses ${done} dari ${list.length} soal (${pct}%) • ditambahkan ${total} • diperbarui ${updated} • tidak berubah ${unchanged} • dilewati ${skipped}`;
   }
   status.textContent=`SELESAI — ${total} soal baru ditambahkan, ${updated} soal diperbarui, ${unchanged} tidak berubah, ${skipped} dilewati. Total diproses: ${done}.`;
-  status.style.color="#087f67";alert(status.textContent);
+  status.style.color="#087f67";await checkBankCounts();alert(status.textContent);
  }catch(e){status.textContent="GAGAL — "+e.message;status.style.color="#c62828";alert(status.textContent)}
  finally{btn.disabled=false}
 }
+async function checkBankCounts(){const box=document.getElementById("bankCounts");box.textContent="Memeriksa jumlah soal di database...";try{const r=await call("adminBankCounts",{pin:pin()});const names={SD6_BI:"Kelas VI SD — Bahasa Indonesia",SD6_MAT:"Kelas VI SD — Matematika",SMP9_BI:"Kelas IX SMP — Bahasa Indonesia",SMP9_MAT:"Kelas IX SMP — Matematika"};box.innerHTML=Object.entries(r.counts).map(([id,c])=>`<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>${names[id]}</b>: ${c.total}/40 soal — PG ${c.PG}/30, MCMA ${c.MCMA}/5, Kategori ${c.KATEGORI}/5 — <b style="color:${c.complete?'#087f67':'#c62828'}">${c.complete?'LENGKAP':'BELUM LENGKAP'}</b></div>`).join("")+`<p>Total bank: ${r.total} soal. Target: 160 soal.</p>`;}catch(e){box.textContent="Gagal memeriksa: "+e.message}}
 async function createSession(){try{let r=await call("adminCreate",{pin:pin(),title:document.getElementById("title").value,accessCode:document.getElementById("code").value,package:document.getElementById("pkg").value,duration:document.getElementById("duration").value});alert(r.message);refresh()}catch(e){alert(e.message)}}
 async function closeSession(id){if(!confirm("Tutup sesi ini?"))return;try{let r=await call("adminClose",{pin:pin(),sessionId:id});alert(r.message);refresh()}catch(e){alert(e.message)}}
 async function release(id){try{let r=await call("adminRelease",{pin:pin(),sessionId:id});alert(r.message);refresh()}catch(e){alert(e.message)}}
