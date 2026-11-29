@@ -30,7 +30,7 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
     if ("serviceWorker" in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();
       const ownRegs = regs.filter(reg => {
-        const scope = new URL(reg.scope);
+        const scope = new (reg.scope);
         return scope.origin === location.origin &&
           (scope.pathname === "/TKA-1/" || scope.pathname.startsWith("/TKA-1/"));
       });
@@ -71,7 +71,7 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 const API="https://script.google.com/macros/s/AKfycbzCpyiA26okxL76CJ2f9DIbMNiNpkQ1BubBd4NRElOEwT97so6qd8dK8CEQy-ld-8RP/exec";
 let exam=null,answers={},idx=0,deadline=0,tick=null,submitting=false;
 function api(action,data={}){return new Promise((resolve,reject)=>{
- if(!API||API==="GAS_WEB_APP_URL"){reject(Error("Alamat Web App TKA belum dikonfigurasi."));return}
+ if(!API||API==="GAS_WEB_APP_"){reject(Error("Alamat Web App TKA belum dikonfigurasi."));return}
  const cb="tkaCb_"+Date.now().toString(36)+Math.random().toString(36).slice(2);
  const s=document.createElement("script");s.async=true;
  let settled=false;
