@@ -1,9 +1,9 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin EduFun</title>
 <style>
-body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{background:#102b4e;color:#fff;padding:20px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;padding:16px;border-radius:13px;margin:12px 0;border:1px solid #e2e8f0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{font-size:26px;font-weight:bold;color:#078f8f}input,button,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px}button{background:#078f8f;color:#fff;border:0;cursor:pointer;font-weight:bold}button.secondary{background:#102b4e}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#eef4f8}label{display:block;margin:9px 0 4px;font-weight:bold}.hidden{display:none}.scroll{overflow:auto}img.preview{max-width:220px;display:block;margin:10px 0}
+body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{background:#102b4e;color:#fff;padding:20px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;padding:16px;border-radius:13px;margin:12px 0;border:1px solid #e2e8f0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{font-size:26px;font-weight:bold;color:#078f8f}input,button,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px}button{background:#078f8f;color:#fff;border:0;cursor:pointer;font-weight:bold}button:disabled{opacity:.65;cursor:wait}button.secondary{background:#102b4e}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#eef4f8}label{display:block;margin:9px 0 4px;font-weight:bold}.hidden{display:none}.scroll{overflow:auto}img.preview{max-width:220px;display:block;margin:10px 0}
 .actions{display:flex;gap:5px;flex-wrap:wrap}.danger{background:#b42318!important;color:#fff!important}.actions button{padding:7px 10px!important;font-size:12px!important}
 </style></head><body><header><h1>EduFun! — Admin</h1><div>Sanggar Belajar Mam Is</div></header><main>
-<section id="login" class="card"><h2>Login Admin EduFun</h2><label>Username</label><input id="user" value="admin"><label>Password</label><input id="pass" type="password"><p><button type="button" onclick="login()">Masuk</button></p><small>Admin awal dibuat melalui fungsi setupAdminEduFun() di Apps Script. Segera ganti password awal.</small></section>
+<section id="login" class="card"><h2>Login Admin EduFun</h2><label>Username</label><input id="user" value="admin"><label>Password</label><input id="pass" type="password"><p><button type="button" onclick="adminLogin()">Masuk</button></p><small>Admin awal dibuat melalui fungsi setupAdminEduFun() di Apps Script. Segera ganti password awal.</small></section>
 <section id="panel" class="hidden">
 <div class="grid"><div class="card">Total peserta<div id="nPeserta" class="stat">0</div></div><div class="card">Menunggu pembayaran<div id="nPending" class="stat">0</div></div><div class="card">Lunas<div id="nLunas" class="stat">0</div></div><div class="card">Hadir<div id="nHadir" class="stat">0</div></div></div>
 <div class="card"><h2>Data Peserta</h2>
@@ -47,7 +47,21 @@ body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{backgrou
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbx6MBFktfLLXYhkvTRWeK5-FE83F5jjgNvVyVh1BCMkEuBY4D_h-tJpw_jqfKGi8hKwzg/exec';let token='',people=[],selected=null;
 function api(action,data={}){return new Promise((resolve,reject)=>{if(!API_URL.startsWith('http'))return reject(Error('Konfigurasikan URL backend Apps Script.'));let cb='cb'+Date.now()+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{clean();reject(Error('Timeout'))},20000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=x=>{clean();resolve(x)};s.src=API_URL+'?action='+encodeURIComponent(action)+'&data='+encodeURIComponent(JSON.stringify({...data,token}))+'&callback='+cb+'&_='+Date.now();s.onerror=()=>{clean();reject(Error('Web App tidak dapat dimuat. Pastikan deployment Apps Script aktif dan akses Who has access = Anyone.'))};document.body.append(s)})}
-async function login(){try{let r=await api('adminLogin',{username:document.getElementById('user').value,password:document.getElementById('pass').value});if(!r.status)throw Error(r.message);token=r.token;localStorage.setItem('edufun_admin_token',token);document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');load()}catch(e){setNotice(e.message,'error')}}
+async function adminLogin(){
+ const button=document.querySelector('#login button[onclick="adminLogin()"]');
+ if(button){button.disabled=true;button.textContent='Memeriksa...';}
+ setNotice('Menghubungkan ke sistem admin EduFun...');
+ try{
+  const r=await api('adminLogin',{username:document.getElementById('user').value,password:document.getElementById('pass').value});
+  if(!r||!r.status)throw Error((r&&r.message)||'Login gagal. Periksa username dan password.');
+  token=r.token;localStorage.setItem('edufun_admin_token',token);
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('panel').classList.remove('hidden');
+  setNotice('Login berhasil. Memuat data peserta...');
+  await load();
+ }catch(e){setNotice(e.message||String(e),'error');}
+ finally{if(button){button.disabled=false;button.textContent='Masuk';}}
+}
 async function load(){try{let r=await api('adminList');if(!r.status)throw Error(r.message);people=r.data;render();if(selected){selected=people.find(p=>String(p.id)===String(selected.id))||selected;updateCertificatePreview();refreshShareControls();}}catch(e){alert(e.message)}}
 function render(){
  document.getElementById('nPeserta').textContent=people.length;
@@ -60,8 +74,11 @@ function render(){
  tbody.innerHTML=sorted.map((x)=>{const i=people.indexOf(x);return `<tr><td>${esc(x.id)}</td><td>${esc(x.nama)}</td><td>${esc(formatClass(x.kelas))}</td><td>${esc(x.wa||x.email)}</td><td>${esc(x.metode)}</td><td>${esc(x.statusBayar)}</td><td>${esc(x.hadir)}</td><td>${x.twibbonSent==='Sudah'?'✅ Sudah':'—'}</td><td>${x.certSent==='Sudah'?'✅ Sudah':'—'}</td><td><div class="actions"><button type="button" onclick="pick(${i})">Pilih</button><button type="button" onclick="markPresent('${esc(x.id)}')">${x.hadir==='Ya'?'Hadir ✓':'Hadir'}</button><button type="button" onclick="shareRow(${i},'twibbon')">Kirim Twibbon</button><button type="button" onclick="markSent('twibbon','${esc(x.id)}')">Tandai Twibbon Terkirim</button><button type="button" onclick="shareRow(${i},'certificate')">Kirim Sertifikat</button><button type="button" onclick="markSent('certificate','${esc(x.id)}')">Tandai Sertifikat Terkirim</button><button type="button" onclick="editParticipant(${i})">Edit</button><button type="button" class="danger" onclick="deleteParticipant(${i})">Hapus</button></div></td></tr>`}).join('');
 }
 function setNotice(message,type='ok'){
+ const loginBox=document.getElementById('login'),panel=document.getElementById('panel');
+ const host=panel.classList.contains('hidden')?loginBox:panel;
  let n=document.getElementById('adminNotice');
- if(!n){n=document.createElement('div');n.id='adminNotice';n.style.cssText='padding:10px 12px;margin:10px 0;border-radius:8px;background:#e8f5ee;color:#14532d';document.getElementById('panel').prepend(n);}
+ if(!n){n=document.createElement('div');n.id='adminNotice';n.style.cssText='padding:10px 12px;margin:10px 0;border-radius:8px;font-size:14px';}
+ if(n.parentElement!==host)host.prepend(n);
  n.textContent=message;n.style.background=type==='error'?'#fee2e2':'#e8f5ee';n.style.color=type==='error'?'#991b1b':'#14532d';
 }
 async function markPresent(id){try{const r=await api('checkin',{id});if(!r.status)throw Error(r.message);await load();setNotice('Kehadiran peserta berhasil dicatat.');}catch(e){setNotice(e.message,'error');}}
