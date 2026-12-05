@@ -33,6 +33,7 @@ function render(){
     <td><span class="sent-state">Twibbon: ${twSent?'Terkirim':'Belum'}</span><span class="sent-state">Sertifikat: ${certSent?'Terkirim':'Belum'}</span></td>
     <td><div class="row-actions">
       <button type="button" data-pick="${i}" class="muted">Pilih</button>
+      <button type="button" data-op="paid" data-index="${i}" class="${x.statusBayar==='Lunas'?'muted':'cert'}" ${x.statusBayar==='Lunas'?'disabled':''}>${x.statusBayar==='Lunas'?'Sudah Lunas':'Tandai Lunas'}</button>
       <button type="button" data-op="attendance" data-index="${i}" class="${hadir?'muted':''}">${hadir?'Batalkan Hadir':'Tandai Hadir'}</button>
       <button type="button" data-op="twibbon" data-index="${i}" class="wa" ${!x.foto||!x.wa?'disabled':''}>Kirim Twibbon</button>
       <button type="button" data-op="twibbon-sent" data-index="${i}" class="muted" ${!x.foto||twSent?'disabled':''}>Tandai Twibbon Terkirim</button>
@@ -48,7 +49,8 @@ document.getElementById('rows').addEventListener('click',async e=>{
  const op=b.dataset.op,idx=Number(b.dataset.index),p=people[idx];if(!p)return;
  b.disabled=true;
  try{
-   if(op==='attendance') await toggleAttendance(p);
+   if(op==='paid') await markPaid(p);
+   else if(op==='attendance') await toggleAttendance(p);
    else if(op==='twibbon') sendTwibbon(p);
    else if(op==='certificate'){const win=window.open('about:blank','_blank');await sendCertificate(p,win);}
    else if(op==='twibbon-sent') await markSent(p,'twibbon');
@@ -152,7 +154,18 @@ async function markSent(p,kind){
  showStatus('photoStatus',(kind==='twibbon'?'Status Twibbon':'Status sertifikat')+' '+p.nama+' ditandai sudah terkirim.');
 }
 
-async function paid(){if(!selected)return alert('Pilih peserta dulu');let r=await api('setPaid',{id:selected.id});if(!r.status)return alert(r.message);await load();alert('Status pembayaran diperbarui.')}
+async function markPaid(p){
+ if(!p)throw Error('Data peserta tidak ditemukan.');
+ if(p.statusBayar==='Lunas')return;
+ const r=await api('setPaid',{id:p.id});
+ if(!r.status)throw Error(r.message||'Status pembayaran gagal diperbarui.');
+ await load();
+ const updated=people.find(x=>String(x.id)===String(p.id));
+ if(!updated||updated.statusBayar!=='Lunas')throw Error('Server belum mengonfirmasi status Lunas. Muat ulang data dan periksa kolom Status Bayar di Spreadsheet.');
+ if(selected&&String(selected.id)===String(p.id))selected=updated;
+ showStatus('photoStatus','Pembayaran '+p.nama+' berhasil dikonfirmasi LUNAS. Twibbon dan sertifikat kini dapat diproses sesuai syarat kehadiran.');
+}
+async function paid(){if(!selected)return showStatus('photoStatus','Pilih peserta terlebih dahulu.',true);try{await markPaid(selected)}catch(e){showStatus('photoStatus',e.message,true)}}
 async function saveSettings(){try{if(document.getElementById('qris').files[0])qrisData=await file64(document.getElementById('qris').files[0]);let r=await api('saveSettings',{bank:document.getElementById('bank').value,qris:qrisData});if(!r.status)throw Error(r.message);alert(r.message);loadSettings()}catch(e){alert(e.message)}}
 async function loadSettings(){try{let r=await api('getPaymentInfo');if(r.status){document.getElementById('bank').value=r.bank||'';if(r.qris)document.getElementById('qrisPreview').src=r.qris}}catch(e){console.warn(e)}}
 async function makeTwibbon(){if(!selected)return alert('Pilih peserta dulu');let img=photoSource;if(!img&&document.getElementById('photo').files[0]){try{img=await dataImage(URL.createObjectURL(document.getElementById('photo').files[0]));photoSource=img;resetPhotoPosition()}catch(e){return alert(e.message)}}if(!img)return alert('Foto pendaftaran belum tersedia. Pilih foto manual atau muat ulang pilihan peserta.');try{if(!frameImage)frameImage=await dataImage('assets/twibbon.png');drawPhoto(img);const cnv=document.getElementById('canvas'),blob=await new Promise((resolve,reject)=>cnv.toBlob(b=>b?resolve(b):reject(Error('Gagal membuat gambar Twibbon.')),'image/jpeg',0.9));const b64=await file64(blob);const chunkSize=6000,total=Math.ceil(b64.length/chunkSize),uploadId='photo_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);if(total>200)throw Error('Ukuran foto Twibbon terlalu besar untuk diunggah.');for(let i=0;i<total;i++){showStatus('photoStatus','Mengunggah Twibbon ke Drive... '+Math.round((i+1)/total*90)+'%');const part=b64.slice(i*chunkSize,(i+1)*chunkSize);const up=await api('savePhotoChunk',{id:selected.id,uploadId,index:i,total,chunk:part});if(!up.status)throw Error(up.message||'Gagal mengunggah bagian '+(i+1));}showStatus('photoStatus','Menggabungkan dan menyimpan Twibbon...');const r=await api('savePhotoFinalize',{id:selected.id,uploadId,total});if(!r.status)throw Error(r.message||'Gagal menyimpan Twibbon.');showStatus('photoStatus','Foto Twibbon berhasil disimpan ke Drive untuk '+selected.nama+'. Status kehadiran tidak diubah.');await load()}catch(e){showStatus('photoStatus','Gagal membuat/menyimpan Twibbon: '+e.message,true)}}
