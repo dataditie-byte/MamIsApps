@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin EduFun</title>
 <style>
-body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{background:#102b4e;color:#fff;padding:20px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;padding:16px;border-radius:13px;margin:12px 0;border:1px solid #e2e8f0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{font-size:26px;font-weight:bold;color:#078f8f}input,button,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px}button{background:#078f8f;color:#fff;border:0;cursor:pointer;font-weight:bold}button.secondary{background:#102b4e}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#eef4f8}label{display:block;margin:9px 0 4px;font-weight:bold}.hidden{display:none}.scroll{overflow:auto}img.preview{max-width:220px;display:block;margin:10px 0}.photo-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.photo-note{font-size:13px;color:#526477;margin:8px 0}.status{padding:9px;border-radius:8px;background:#eef7f6;margin:10px 0;white-space:pre-wrap}.canvas-wrap{max-width:420px}.canvas-wrap canvas{width:100%;height:auto;border:1px solid #dbe3e8;border-radius:10px;background:#f8fafc;touch-action:none;cursor:grab}.canvas-wrap canvas:active{cursor:grabbing}.position-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.position-tools input[type=range]{min-width:180px;flex:1}.position-tools label{margin:0}.actions-cell{min-width:290px}.row-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:280px}.row-actions button{font-size:12px;padding:7px 9px}.row-actions .wa{background:#168447}.row-actions .cert{background:#17406b}.row-actions .muted{background:#64748b}.row-actions button:disabled{opacity:.45;cursor:not-allowed}.sent-state{font-size:11px;color:#526477;display:block;margin-top:4px}.table-note{font-size:12px;color:#64748b;margin:8px 0}
+body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{background:#102b4e;color:#fff;padding:20px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;padding:16px;border-radius:13px;margin:12px 0;border:1px solid #e2e8f0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{font-size:26px;font-weight:bold;color:#078f8f}input,button,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px}button{background:#078f8f;color:#fff;border:0;cursor:pointer;font-weight:bold}button.secondary{background:#102b4e}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#eef4f8}label{display:block;margin:9px 0 4px;font-weight:bold}.hidden{display:none}.scroll{overflow:auto}img.preview{max-width:220px;display:block;margin:10px 0}.photo-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.photo-note{font-size:13px;color:#526477;margin:8px 0}.status{padding:9px;border-radius:8px;background:#eef7f6;margin:10px 0;white-space:pre-wrap}.canvas-wrap{max-width:420px}.canvas-wrap canvas{width:100%;height:auto;border:1px solid #dbe3e8;border-radius:10px;background:#f8fafc;touch-action:none;cursor:grab}.canvas-wrap canvas:active{cursor:grabbing}.position-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.position-tools input[type=range]{min-width:180px;flex:1}.position-tools label{margin:0}.actions-cell{min-width:290px}.row-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:280px}.row-actions button{font-size:12px;padding:7px 9px}.row-actions .wa{background:#168447}.row-actions .cert{background:#17406b}.row-actions .muted{background:#64748b}.row-actions .danger{background:#b42318}.row-actions button:disabled{opacity:.45;cursor:not-allowed}.sent-state{font-size:11px;color:#526477;display:block;margin-top:4px}.table-note{font-size:12px;color:#64748b;margin:8px 0}
 </style></head><body><header><h1>EduFun! — Admin</h1><div>Sanggar Belajar Mam Is</div></header><main>
 <section id="login" class="card"><h2>Login Admin EduFun</h2><div id="loginStatus" class="status hidden" role="status"></div><label>Username</label><input id="user" value="admin"><label>Password</label><input id="pass" type="password"><p><button type="button" id="loginBtn" onclick="adminLoginClick()">Masuk</button></p><small>Admin awal dibuat melalui fungsi setupAdminEduFun() di Apps Script. Segera ganti password awal.</small></section>
 <section id="panel" class="hidden">
@@ -39,6 +39,7 @@ function render(){
       <button type="button" data-op="twibbon-sent" data-index="${i}" class="muted" ${!x.foto||twSent?'disabled':''}>Tandai Twibbon Terkirim</button>
       <button type="button" data-op="certificate" data-index="${i}" class="cert" ${!x.wa?'disabled':''}>Kirim Sertifikat</button>
       <button type="button" data-op="certificate-sent" data-index="${i}" class="muted" ${!x.sertifikat||certSent?'disabled':''}>Tandai Sertifikat Terkirim</button>
+      <button type="button" data-op="delete" data-index="${i}" class="danger">Hapus Peserta</button>
     </div></td></tr>`;
  }).join('');
 }
@@ -55,6 +56,7 @@ document.getElementById('rows').addEventListener('click',async e=>{
    else if(op==='certificate'){const win=window.open('about:blank','_blank');await sendCertificate(p,win);}
    else if(op==='twibbon-sent') await markSent(p,'twibbon');
    else if(op==='certificate-sent') await markSent(p,'certificate');
+   else if(op==='delete') await deleteParticipant(p);
  }catch(err){showStatus('photoStatus',err.message||String(err),true);}
  finally{b.disabled=false;}
 });
@@ -139,6 +141,24 @@ Sanggar Belajar Mam Is 💚`;
  if(waWindow)waWindow.location.href=waUrl;else window.open(waUrl,'_blank','noopener');
  showStatus('photoStatus','WhatsApp dibuka untuk pengiriman sertifikat '+p.nama+'. Setelah menekan Kirim di WhatsApp, kembali ke Admin dan klik Tandai Sertifikat Terkirim.');
 }
+
+async function deleteParticipant(p){
+ if(!p||!p.id)throw Error('Data peserta tidak ditemukan.');
+ const ok=confirm('Yakin ingin menghapus peserta ini?\n\n'+p.nama+' ('+p.id+')\n\nData pada Spreadsheet PESERTA akan dihapus dan tidak dapat dipulihkan melalui Admin.');
+ if(!ok)return;
+ const r=await api('deleteParticipant',{id:p.id});
+ if(!r.status)throw Error(r.message||'Peserta gagal dihapus.');
+ if(selected&&String(selected.id)===String(p.id)){
+   selected=null;registrationPhoto=null;photoSource=null;
+   document.getElementById('selected').textContent='Belum ada peserta dipilih.';
+   document.getElementById('certResult').textContent='';
+   document.getElementById('photoStatus').textContent='Peserta telah dihapus.';
+   document.getElementById('canvas').getContext('2d').clearRect(0,0,1080,1080);
+ }
+ await load();
+ showStatus('photoStatus','Data peserta '+p.nama+' ('+p.id+') berhasil dihapus.');
+}
+
 async function toggleAttendance(p){
  const isHere=p.hadir==='Ya';
  const action=isHere?'markNotPresent':'checkin';
