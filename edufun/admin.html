@@ -48,12 +48,18 @@ body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{backgrou
   </div>
   <div class="event-box">
    <h3>2. Pembagian Regu Manual</h3>
-   <p class="table-note">Pilih level, tentukan nama regu, centang peserta, lalu simpan. Maksimal 6 regu untuk setiap level. Peserta dapat dipindahkan regu dengan menyimpan ulang.</p>
-   <label for="assignLevel">Level peserta</label>
+   <p class="table-note">Pilih Level kompetisi dan nama regu. Daftar peserta dapat berasal dari kelas mana pun; gunakan filter kelas bila diperlukan. Pilih regu yang sudah ada lalu klik Muat Anggota untuk Edit untuk mengubah anggotanya.</p>
+   <label for="assignLevel">Level kompetisi / regu</label>
    <select id="assignLevel" onchange="renderAssignableParticipants()"><option value="1">Level 1 — SD Kelas 1–3</option><option value="2">Level 2 — SD Kelas 4–6</option><option value="3">Level 3 — SMP Kelas 7–9</option><option value="4">Level 4 — SMA Kelas 10–12</option></select>
    <label for="assignGroup">Pilih regu yang sudah ada</label><select id="assignGroup" onchange="syncGroupNameFromSelect()"><option value="__new__">+ Buat nama regu baru</option></select>
    <label for="assignGroupName">Nama kelompok / regu</label><input id="assignGroupName" maxlength="40" placeholder="Contoh: Regu Matahari">
-   <div class="event-actions"><button type="button" class="secondary" onclick="selectAllAssignable(true)">Pilih semua</button><button type="button" class="secondary" onclick="selectAllAssignable(false)">Kosongkan pilihan</button></div>
+   <label for="assignClassFilter">Filter kelas peserta</label>
+   <select id="assignClassFilter" onchange="renderAssignableParticipants()"><option value="all">Semua kelas</option><option value="Kelas 1">Kelas 1</option><option value="Kelas 2">Kelas 2</option><option value="Kelas 3">Kelas 3</option><option value="Kelas 4">Kelas 4</option><option value="Kelas 5">Kelas 5</option><option value="Kelas 6">Kelas 6</option><option value="Kelas 7">Kelas 7</option><option value="Kelas 8">Kelas 8</option><option value="Kelas 9">Kelas 9</option><option value="Kelas 10">Kelas 10</option><option value="Kelas 11">Kelas 11</option><option value="Kelas 12">Kelas 12</option></select>
+   <div class="event-actions">
+    <button type="button" class="secondary" onclick="loadGroupForEdit()">Muat Anggota untuk Edit</button>
+    <button type="button" class="secondary" onclick="selectAllAssignable(true)">Pilih semua</button>
+    <button type="button" class="secondary" onclick="selectAllAssignable(false)">Kosongkan pilihan</button>
+   </div>
    <div id="assignParticipantList" class="assign-list"></div>
    <div class="event-actions"><button type="button" onclick="saveManualGroup()">Simpan Anggota Regu</button></div>
    <p id="groupStatus" class="table-note">Belum ada regu tersimpan.</p>
@@ -295,8 +301,8 @@ function refreshRosterFilters(){
 }
 function rosterPeople(){
  const f=document.getElementById('rosterClass').value,l=document.getElementById('rosterLevel').value,g=document.getElementById('rosterGroup').value;
- return people.filter(p=>{const a=assignedFor(p.id),lev=levelOfClass(p.kelas);return (f==='all'||String(p.kelas)===f)&&(l==='all'||lev===Number(l))&&(g==='all'?(l==='all'||!a||a.level===Number(l)):!!a&&a.regu===g&&(l==='all'||a.level===Number(l)));})
- .map(p=>({...p,level:levelOfClass(p.kelas),regu:(assignedFor(p.id)||{}).regu||'Belum ditentukan'}))
+ return people.filter(p=>{const a=assignedFor(p.id),lev=a?Number(a.level):levelOfClass(p.kelas);return (f==='all'||String(p.kelas)===f)&&(l==='all'||lev===Number(l))&&(g==='all'?(l==='all'||!a||a.level===Number(l)):!!a&&a.regu===g&&(l==='all'||a.level===Number(l)));})
+ .map(p=>({...p,level:(assignedFor(p.id)||{}).level||levelOfClass(p.kelas),regu:(assignedFor(p.id)||{}).regu||'Belum ditentukan'}))
  .sort((a,b)=>a.level-b.level||String(a.regu).localeCompare(String(b.regu),'id',{numeric:true})||String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
 }
 ['rosterClass','rosterLevel','rosterGroup'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(id==='rosterLevel')refreshRosterFilters();document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';}));
@@ -308,27 +314,71 @@ function printRoster(){
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Absensi EduFun</title><style>@page{size:A4 portrait;margin:14mm}body{font-family:Arial,sans-serif;color:#172b3d;font-size:11px}h1{font-size:20px;text-align:center;margin:0 0 4px;color:#087f8c}h2{text-align:center;font-size:14px;margin:0 0 12px}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px;font-size:11px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #7b8794;padding:7px;text-align:left}th{background:#e8f4f5}td:first-child,td:last-child{text-align:center}.sign{margin-top:30px;display:flex;justify-content:flex-end}.sign div{width:180px;text-align:center}</style></head><body><h1>EDUFUN — SANGGAR BELAJAR MAM IS</h1><h2>DAFTAR HADIR PESERTA • OUTDOOR LEARNING DAY</h2><div class="meta"><span>Level: <b>${esc(levelTitle)}</b></span><span>Regu: <b>${esc(groupTitle)}</b></span><span>Kelas: <b>${esc(classTitle)}</b></span><span>20 Desember 2026 • Taman Sukamaju, Cilodong</span></div><table><thead><tr><th>No.</th><th>ID Peserta</th><th>Nama Peserta</th><th>Kelas</th><th>Nama Regu</th><th>Paraf / Hadir</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Belum ada peserta pada filter ini.</td></tr>'}</tbody></table><div class="sign"><div>Petugas Absensi<br><br><br>(__________________)</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);w.document.close();
 }
 function renderAssignableParticipants(){
- const level=Number(document.getElementById('assignLevel').value),box=document.getElementById('assignParticipantList');
- const list=people.filter(p=>levelOfClass(p.kelas)===level).sort((a,b)=>String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
- if(!list.length){box.innerHTML='<p class="table-note">Belum ada peserta pada level ini.</p>';return;}
- box.innerHTML=list.map(p=>{const a=assignedFor(p.id);return `<label class="assign-row"><input type="checkbox" class="assign-person" value="${esc(p.id)}"><span><b>${esc(p.nama)}</b><br><small>${esc(p.kelas)} • ${esc(p.id)}</small></span>${a?`<span class="assign-current">${esc(a.regu)}</span>`:'<span class="assign-current">Belum ada regu</span>'}</label>`}).join('');
+ const classFilter=document.getElementById('assignClassFilter').value;
+ const box=document.getElementById('assignParticipantList');
+ const selectedGroup=document.getElementById('assignGroup').value;
+ const selectedLevel=Number(document.getElementById('assignLevel').value);
+ const list=people.filter(p=>classFilter==='all'||String(p.kelas)===classFilter)
+  .sort((a,b)=>String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
+ if(!list.length){box.innerHTML='<p class="table-note">Belum ada peserta pada filter kelas ini.</p>';return;}
+ box.innerHTML=list.map(p=>{
+  const a=assignedFor(p.id);
+  const checked=selectedGroup!=='__new__'&&!!a&&a.level===selectedLevel&&a.regu===selectedGroup;
+  const current=a?`${a.regu} • ${LEVEL_LABELS[a.level]||('Level '+a.level)}`:'Belum ada regu';
+  return `<label class="assign-row"><input type="checkbox" class="assign-person" value="${esc(p.id)}" ${checked?'checked':''}><span><b>${esc(p.nama)}</b><br><small>${esc(p.kelas)} • ${esc(p.id)}</small></span><span class="assign-current">${esc(current)}</span></label>`;
+ }).join('');
 }
 function selectAllAssignable(flag){document.querySelectorAll('.assign-person').forEach(x=>x.checked=flag);}
 function refreshAssignGroupOptions(){
  const level=Number(document.getElementById('assignLevel').value),sel=document.getElementById('assignGroup');
+ const old=sel.value;
  const names=[...new Set(eventGroups.filter(x=>x.level===level).map(x=>x.regu))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
  sel.innerHTML='<option value="__new__">+ Buat nama regu baru</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ if(names.includes(old))sel.value=old;
 }
-function syncGroupNameFromSelect(){const v=document.getElementById('assignGroup').value;document.getElementById('assignGroupName').value=v==='__new__'?'':v;document.querySelectorAll('.assign-person').forEach(cb=>{const a=assignedFor(cb.value);cb.checked=v!=='__new__'&&!!a&&a.regu===v&&a.level===Number(document.getElementById('assignLevel').value);});}
+function syncGroupNameFromSelect(){
+ const v=document.getElementById('assignGroup').value;
+ document.getElementById('assignGroupName').value=v==='__new__'?'':v;
+ // Saat memilih regu lama, tampilkan seluruh kelas agar anggota yang tidak terlihat
+ // tidak ikut terhapus ketika perubahan disimpan.
+ if(v!=='__new__')document.getElementById('assignClassFilter').value='all';
+ renderAssignableParticipants();
+}
+function loadGroupForEdit(){
+ const level=Number(document.getElementById('assignLevel').value);
+ const regu=document.getElementById('assignGroup').value;
+ if(regu==='__new__')return alert('Pilih regu yang sudah ada terlebih dahulu untuk mengedit anggotanya.');
+ const members=eventGroups.filter(x=>x.level===level&&x.regu===regu);
+ if(!members.length)return alert('Anggota regu tidak ditemukan. Muat ulang data peserta.');
+ document.getElementById('assignClassFilter').value='all';
+ document.getElementById('assignGroupName').value=regu;
+ renderAssignableParticipants();
+ const count=document.querySelectorAll('.assign-person:checked').length;
+ document.getElementById('groupStatus').textContent=`Mode edit: ${regu} • ${count} anggota dimuat. Centang/tanggalkan peserta, lalu Simpan Perubahan Regu.`;
+}
 document.getElementById('assignLevel').addEventListener('change',()=>{refreshAssignGroupOptions();renderAssignableParticipants();});
 async function saveManualGroup(){
- const level=Number(document.getElementById('assignLevel').value),regu=document.getElementById('assignGroupName').value.trim();
+ const level=Number(document.getElementById('assignLevel').value);
+ const regu=document.getElementById('assignGroupName').value.trim();
+ const oldRegu=document.getElementById('assignGroup').value==='__new__'?'':document.getElementById('assignGroup').value;
  const ids=[...document.querySelectorAll('.assign-person:checked')].map(x=>x.value);
- if(!regu)return alert('Masukkan nama regu.');if(!ids.length)return alert('Pilih minimal satu peserta.');
- if(!confirm(`Masukkan ${ids.length} peserta ke ${regu} pada ${LEVEL_LABELS[level]}? Peserta yang sebelumnya berada di regu lain akan dipindahkan.`))return;
- try{const r=await api('saveEventGroupAssignments',{level,regu,participantIds:ids});if(!r.status)throw Error(r.message||'Gagal menyimpan anggota regu.');
-  const fresh=await api('getEventData');if(!fresh.status)throw Error(fresh.message||'Gagal memuat ulang regu.');eventGroups=fresh.groups||[];eventScores=fresh.scores||[];
-  document.getElementById('groupStatus').textContent=r.message||'Anggota regu berhasil disimpan.';refreshAssignGroupOptions();renderAssignableParticipants();refreshRosterFilters();renderEventGroups();refreshScoreGroups();renderRankings();
+ if(!regu)return alert('Masukkan nama regu.');
+ if(!ids.length)return alert('Pilih minimal satu peserta untuk regu ini.');
+ const editing=!!oldRegu;
+ const prompt=editing
+  ?`Simpan perubahan anggota ${oldRegu} menjadi ${regu}? Anggota yang tidak dicentang akan dikeluarkan dari regu ini. Peserta yang dipilih dan berasal dari regu lain akan dipindahkan.`
+  :`Masukkan ${ids.length} peserta lintas kelas ke ${regu} pada ${LEVEL_LABELS[level]}?`;
+ if(!confirm(prompt))return;
+ try{
+  const r=await api('saveEventGroupAssignments',{level,regu,oldRegu,participantIds:ids});
+  if(!r.status)throw Error(r.message||'Gagal menyimpan anggota regu.');
+  const fresh=await api('getEventData');if(!fresh.status)throw Error(fresh.message||'Gagal memuat ulang regu.');
+  eventGroups=fresh.groups||[];eventScores=fresh.scores||[];
+  document.getElementById('groupStatus').textContent=r.message||'Anggota regu berhasil disimpan.';
+  refreshAssignGroupOptions();
+  document.getElementById('assignGroup').value=regu;
+  document.getElementById('assignGroupName').value=regu;
+  renderAssignableParticipants();refreshRosterFilters();renderEventGroups();refreshScoreGroups();renderRankings();
  }catch(e){alert(e.message||String(e));}
 }
 function renderEventGroups(){
