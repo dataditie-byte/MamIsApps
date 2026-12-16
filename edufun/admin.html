@@ -1,11 +1,89 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin EduFun</title>
 <style>
 body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{background:#102b4e;color:#fff;padding:20px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;padding:16px;border-radius:13px;margin:12px 0;border:1px solid #e2e8f0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{font-size:26px;font-weight:bold;color:#078f8f}input,button,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px}button{background:#078f8f;color:#fff;border:0;cursor:pointer;font-weight:bold}button.secondary{background:#102b4e}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#eef4f8}label{display:block;margin:9px 0 4px;font-weight:bold}.hidden{display:none}.scroll{overflow:auto}img.preview{max-width:220px;display:block;margin:10px 0}.photo-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.photo-note{font-size:13px;color:#526477;margin:8px 0}.status{padding:9px;border-radius:8px;background:#eef7f6;margin:10px 0;white-space:pre-wrap}.canvas-wrap{max-width:420px}.canvas-wrap canvas{width:100%;height:auto;border:1px solid #dbe3e8;border-radius:10px;background:#f8fafc;touch-action:none;cursor:grab}.canvas-wrap canvas:active{cursor:grabbing}.position-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.position-tools input[type=range]{min-width:180px;flex:1}.position-tools label{margin:0}.actions-cell{min-width:290px}.row-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:280px}.row-actions button{font-size:12px;padding:7px 9px}.row-actions .wa{background:#168447}.row-actions .cert{background:#17406b}.row-actions .muted{background:#64748b}.row-actions .danger{background:#b42318}.row-actions button:disabled{opacity:.45;cursor:not-allowed}.sent-state{font-size:11px;color:#526477;display:block;margin-top:4px}.table-note{font-size:12px;color:#64748b;margin:8px 0}
+
+/* Manajemen Hari H EduFun */
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.event-box{border:1px solid #dbe5ec;border-radius:12px;padding:12px;background:#fbfdff}
+.event-box h3{margin:0 0 8px;color:#102b4e}
+.event-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.event-actions button,.event-box button{border:0;border-radius:8px;padding:10px 13px;background:#087f8c;color:#fff;font-weight:700;cursor:pointer}
+.event-box input,.event-box select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px}
+.event-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.event-table th,.event-table td{padding:8px;border:1px solid #dbe5ec;text-align:left}
+.event-table th{background:#eaf4f5;color:#17324d}
+.score-grid{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:10px}
+.score-item{background:#f6fafb;border:1px solid #dce8ed;padding:9px;border-radius:8px}
+.score-item label{margin:0 0 5px;font-size:12px}
+.level-title{margin:14px 0 6px;color:#087f8c;font-weight:800}
+.winner{background:#fff9e8}
+@media(max-width:700px){.score-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+
 </style></head><body><header><h1>EduFun! — Admin</h1><div>Sanggar Belajar Mam Is</div></header><main>
 <section id="login" class="card"><h2>Login Admin EduFun</h2><div id="loginStatus" class="status hidden" role="status"></div><label>Username</label><input id="user" value="admin"><label>Password</label><input id="pass" type="password"><p><button type="button" id="loginBtn" onclick="adminLoginClick()">Masuk</button></p><small>Admin awal dibuat melalui fungsi setupAdminEduFun() di Apps Script. Segera ganti password awal.</small></section>
 <section id="panel" class="hidden">
 <div class="grid"><div class="card">Total peserta<div id="nPeserta" class="stat">0</div></div><div class="card">Menunggu pembayaran<div id="nPending" class="stat">0</div></div><div class="card">Lunas<div id="nLunas" class="stat">0</div></div><div class="card">Hadir<div id="nHadir" class="stat">0</div></div></div>
 <div class="card"><h2>Data Peserta</h2><button type="button" onclick="load()">Muat Ulang</button><p class="table-note">Tandai kehadiran secara manual. Tombol Kirim membuka WhatsApp dengan pesan dan tautan Drive; setelah admin benar-benar menekan Kirim di WhatsApp, gunakan tombol Tandai Terkirim.</p><div class="scroll"><table><thead><tr><th>Nomor</th><th>Nama</th><th>Kelas</th><th>Kontak</th><th>Metode</th><th>Pembayaran</th><th>Hadir</th><th>Status Pengiriman</th><th class="actions-cell">Aksi Operasional</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+
+<div class="card" id="eventManagement">
+ <h2>Manajemen Hari H EduFun</h2>
+ <p class="table-note">Kelola absensi, pembagian regu, penilaian empat POS, dan peringkat pemenang setiap level.</p>
+ <div class="event-grid">
+  <div class="event-box">
+   <h3>1. Absensi Peserta</h3>
+   <label for="rosterClass">Filter kelas</label>
+   <select id="rosterClass">
+    <option value="all">Semua kelas</option>
+    <option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option>
+    <option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option>
+    <option>Kelas 7</option><option>Kelas 8</option><option>Kelas 9</option>
+    <option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option>
+   </select>
+   <p id="rosterCount" class="table-note">0 peserta</p>
+   <button type="button" onclick="printRoster()">Cetak Absensi / PDF</button>
+  </div>
+  <div class="event-box">
+   <h3>2. Pembagian Regu</h3>
+   <p class="table-note">Peserta dikelompokkan otomatis berdasarkan kelas ke dalam maksimal 6 regu per level.</p>
+   <button type="button" onclick="createEventGroups()">Buat / Atur Ulang Regu</button>
+   <p id="groupStatus" class="table-note">Regu belum dimuat.</p>
+  </div>
+ </div>
+ <div id="groupDisplay"></div>
+ <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+ <h3>3. Form Penilaian Kelompok</h3>
+ <p class="table-note">Setiap POS diisi dua nilai: Materi dan Kelompok. Gunakan skala 0–100. Nilai akhir adalah rata-rata dari 8 komponen pada 4 POS.</p>
+ <div class="event-grid">
+  <div class="event-box"><label for="scoreLevel">Level</label>
+   <select id="scoreLevel" onchange="refreshScoreGroups()">
+    <option value="1">Level 1 — SD Kelas 1–3</option>
+    <option value="2">Level 2 — SD Kelas 4–6</option>
+    <option value="3">Level 3 — SMP Kelas 7–9</option>
+    <option value="4">Level 4 — SMA Kelas 10–12</option>
+   </select>
+  </div>
+  <div class="event-box"><label for="scoreGroup">Regu</label><select id="scoreGroup"><option value="">Bentuk regu terlebih dahulu</option></select></div>
+  <div class="event-box"><label for="scoreJudge">Nama penilai</label><input id="scoreJudge" placeholder="Nama juri / penilai"></div>
+ </div>
+ <div class="score-grid" style="margin-top:12px">
+  <div class="score-item"><label for="p1m">POS 1 — Matematika • Materi</label><input id="p1m" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p1k">POS 1 — Matematika • Kelompok</label><input id="p1k" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p2m">POS 2 — Bahasa Inggris • Materi</label><input id="p2m" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p2k">POS 2 — Bahasa Inggris • Kelompok</label><input id="p2k" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p3m">POS 3 — Matematika • Materi</label><input id="p3m" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p3k">POS 3 — Matematika • Kelompok</label><input id="p3k" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p4m">POS 4 — Bahasa Inggris • Materi</label><input id="p4m" type="number" min="0" max="100" step="1"></div>
+  <div class="score-item"><label for="p4k">POS 4 — Bahasa Inggris • Kelompok</label><input id="p4k" type="number" min="0" max="100" step="1"></div>
+ </div>
+ <label for="scoreNotes">Catatan penilaian (opsional)</label><input id="scoreNotes" placeholder="Catatan juri">
+ <div class="event-actions"><button type="button" onclick="saveEventScore()">Simpan Penilaian Regu</button><button type="button" class="secondary" onclick="clearScoreForm()">Kosongkan Form</button></div>
+ <div id="scoreStatus" class="table-note"></div>
+ <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+ <h3>4. Rekapitulasi dan Pemenang</h3>
+ <p class="table-note">Peringkat ditampilkan setelah seluruh 8 komponen nilai untuk suatu regu tersimpan.</p>
+ <div id="rankingDisplay"></div>
+</div>
+
 <div class="card"><h2>Konfirmasi Pembayaran</h2><p>Pilih peserta pada tabel, lalu tandai lunas setelah menerima cash atau memeriksa transfer/QRIS.</p><div id="selected">Belum ada peserta dipilih.</div><button type="button" onclick="paid()">Tandai Lunas</button></div>
 <div class="card"><h2>Pengaturan Pembayaran</h2><label>Nama bank / rekening</label><input id="bank" placeholder="Bank, nomor rekening, nama pemilik"><label>Unggah gambar QRIS</label><input id="qris" type="file" accept="image/*"><button type="button" onclick="saveSettings()">Simpan pengaturan</button><img id="qrisPreview" class="preview"></div>
 <div class="card"><h2>Absensi & Foto Twibbon</h2><p>Pilih peserta yang sudah hadir. Foto pendaftaran akan dimuat otomatis jika tersedia. Foto manual tetap bisa digunakan sebagai cadangan.</p><div id="photoStatus" class="status">Belum ada peserta dipilih.</div><label>Foto peserta (cadangan manual)</label><input id="photo" type="file" accept="image/*" capture="environment"><div class="photo-tools"><button type="button" onclick="useRegistrationPhoto()">Gunakan Foto Pendaftaran</button><button type="button" class="secondary" onclick="makeTwibbon()">Buat & Simpan Foto Twibbon</button></div><div class="photo-note">Foto pendaftaran digunakan otomatis saat peserta dipilih. Jika tidak tersedia, pilih foto manual. Hasil Twibbon tidak otomatis mengubah status kehadiran.</div><div class="position-tools"><label for="photoZoom">Perbesar/perkecil foto</label><input id="photoZoom" type="range" min="0.4" max="3" step="0.05" value="1"><button type="button" onclick="resetPhotoPosition()">Atur ulang posisi</button></div><div class="photo-note">Geser foto langsung pada gambar untuk mengatur letaknya. Gunakan penggeser untuk memperbesar atau memperkecil.</div><div class="canvas-wrap"><canvas id="canvas" width="1080" height="1080"></canvas></div></div>
@@ -17,7 +95,7 @@ let token='',people=[],selected=null,qrisData='',registrationPhoto=null,photoSou
 function api(action,data={}){return new Promise((resolve,reject)=>{if(!API_URL.startsWith('http'))return reject(Error('Konfigurasikan URL backend Apps Script.'));let cb='cb'+Date.now()+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{clean();reject(Error('Timeout menghubungi backend EduFun.'))},25000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=x=>{clean();resolve(x)};s.src=API_URL+'?action='+encodeURIComponent(action)+'&data='+encodeURIComponent(JSON.stringify({...data,token}))+'&callback='+cb+'&_='+Date.now();s.onerror=()=>{clean();reject(Error('Backend EduFun tidak dapat dihubungi. Periksa deployment Web App dan akses Anyone.'))};document.body.append(s)})}
 function showStatus(id,msg,isError=false){const el=document.getElementById(id);el.textContent=msg;el.classList.remove('hidden');el.style.background=isError?'#fee2e2':'#eef7f6';el.style.color=isError?'#991b1b':'#24534d'}
 async function adminLoginClick(){const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Memeriksa...';showStatus('loginStatus','Menghubungi server EduFun...');try{let r=await api('adminLogin',{username:document.getElementById('user').value,password:document.getElementById('pass').value});if(!r.status)throw Error(r.message||'Login gagal.');token=r.token;localStorage.setItem('edufun_admin_token',token);document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');await load()}catch(e){showStatus('loginStatus',e.message,true)}finally{btn.disabled=false;btn.textContent='Masuk'}}
-async function load(){try{let r=await api('adminList');if(!r.status)throw Error(r.message);people=r.data||[];render();loadSettings()}catch(e){showStatus('photoStatus','Gagal memuat data: '+e.message,true)}}
+async function load(){try{let r=await api('adminList');if(!r.status)throw Error(r.message);people=r.data||[];render();loadSettings();await loadEventData()}catch(e){showStatus('photoStatus','Gagal memuat data: '+e.message,true)}}
 function render(){
  document.getElementById('nPeserta').textContent=people.length;
  document.getElementById('nPending').textContent=people.filter(x=>x.statusBayar!=='Lunas').length;
@@ -190,5 +268,128 @@ async function saveSettings(){try{if(document.getElementById('qris').files[0])qr
 async function loadSettings(){try{let r=await api('getPaymentInfo');if(r.status){document.getElementById('bank').value=r.bank||'';if(r.qris)document.getElementById('qrisPreview').src=r.qris}}catch(e){console.warn(e)}}
 async function makeTwibbon(){if(!selected)return alert('Pilih peserta dulu');let img=photoSource;if(!img&&document.getElementById('photo').files[0]){try{img=await dataImage(URL.createObjectURL(document.getElementById('photo').files[0]));photoSource=img;resetPhotoPosition()}catch(e){return alert(e.message)}}if(!img)return alert('Foto pendaftaran belum tersedia. Pilih foto manual atau muat ulang pilihan peserta.');try{if(!frameImage)frameImage=await dataImage('assets/twibbon.png');drawPhoto(img);const cnv=document.getElementById('canvas'),blob=await new Promise((resolve,reject)=>cnv.toBlob(b=>b?resolve(b):reject(Error('Gagal membuat gambar Twibbon.')),'image/jpeg',0.9));const b64=await file64(blob);const chunkSize=6000,total=Math.ceil(b64.length/chunkSize),uploadId='photo_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);if(total>200)throw Error('Ukuran foto Twibbon terlalu besar untuk diunggah.');for(let i=0;i<total;i++){showStatus('photoStatus','Mengunggah Twibbon ke Drive... '+Math.round((i+1)/total*90)+'%');const part=b64.slice(i*chunkSize,(i+1)*chunkSize);const up=await api('savePhotoChunk',{id:selected.id,uploadId,index:i,total,chunk:part});if(!up.status)throw Error(up.message||'Gagal mengunggah bagian '+(i+1));}showStatus('photoStatus','Menggabungkan dan menyimpan Twibbon...');const r=await api('savePhotoFinalize',{id:selected.id,uploadId,total});if(!r.status)throw Error(r.message||'Gagal menyimpan Twibbon.');showStatus('photoStatus','Foto Twibbon berhasil disimpan ke Drive untuk '+selected.nama+'. Status kehadiran tidak diubah.');await load()}catch(e){showStatus('photoStatus','Gagal membuat/menyimpan Twibbon: '+e.message,true)}}
 async function issueCert(){if(!selected)return alert('Pilih peserta');try{let r=await api('issueCertificate',{id:selected.id});if(!r.status)throw Error(r.message);document.getElementById('certResult').innerHTML=`Sertifikat terbit: <a href="${esc(r.url)}" target="_blank" rel="noopener">Buka sertifikat</a>`;await load()}catch(e){alert(e.message)}}
+
+// ===== EDUFUN HARI H =====
+let eventGroups=[],eventScores=[];
+const LEVEL_LABELS={1:'Level 1 — SD Kelas 1–3',2:'Level 2 — SD Kelas 4–6',3:'Level 3 — SMP Kelas 7–9',4:'Level 4 — SMA Kelas 10–12'};
+async function loadEventData(){
+ try{
+  const r=await api('getEventData');
+  if(!r.status)throw Error(r.message||'Data Hari H tidak dapat dimuat.');
+  eventGroups=r.groups||[];eventScores=r.scores||[];
+  document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';
+  renderEventGroups();refreshScoreGroups();renderRankings();
+ }catch(e){document.getElementById('groupStatus').textContent='Belum tersedia: '+e.message;}
+}
+function rosterPeople(){
+ const f=document.getElementById('rosterClass').value;
+ return people.filter(p=>f==='all'||String(p.kelas)===f).slice().sort((a,b)=>String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
+}
+document.getElementById('rosterClass').addEventListener('change',()=>{document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';});
+function printRoster(){
+ const list=rosterPeople(),filter=document.getElementById('rosterClass').value;
+ const title=filter==='all'?'Semua Kelas':filter;
+ const rows=list.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.id)}</td><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.wa||'')}</td><td></td></tr>`).join('');
+ const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak absensi.');return;}
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Absensi EduFun - ${title}</title><style>
+ @page{size:A4 portrait;margin:14mm}body{font-family:Arial,sans-serif;color:#172b3d;font-size:11px}
+ h1{font-size:20px;text-align:center;margin:0 0 4px;color:#087f8c}h2{text-align:center;font-size:14px;margin:0 0 12px}
+ .meta{display:flex;justify-content:space-between;margin:14px 0 8px;font-size:11px}
+ table{width:100%;border-collapse:collapse}th,td{border:1px solid #7b8794;padding:7px;text-align:left}
+ th{background:#e8f4f5}td:nth-child(1),td:nth-child(6){text-align:center}
+ .sign{margin-top:30px;display:flex;justify-content:flex-end}.sign div{width:180px;text-align:center}
+ @media print{button{display:none}}
+ </style></head><body><h1>EDUFUN — SANGGAR BELAJAR MAM IS</h1><h2>DAFTAR HADIR PESERTA • OUTDOOR LEARNING DAY</h2>
+ <div class="meta"><span>Filter: <b>${title}</b></span><span>20 Desember 2026 • Taman Sukamaju, Cilodong</span></div>
+ <table><thead><tr><th style="width:35px">No.</th><th style="width:90px">ID Peserta</th><th>Nama Peserta</th><th style="width:70px">Kelas</th><th style="width:110px">WhatsApp</th><th style="width:90px">Paraf / Hadir</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Belum ada peserta pada filter ini.</td></tr>'}</tbody></table>
+ <div class="sign"><div>Petugas Absensi<br><br><br>(__________________)</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+ w.document.close();
+}
+async function createEventGroups(){
+ if(!people.length)return alert('Data peserta belum dimuat.');
+ if(!confirm('Buat ulang pembagian regu berdasarkan data peserta saat ini? Pembagian regu lama dan seluruh penilaian yang sudah tersimpan akan diganti/dikosongkan.'))return;
+ try{
+  const r=await api('generateEventGroups');
+  if(!r.status)throw Error(r.message||'Pembagian regu gagal dibuat.');
+  eventGroups=r.groups||[];eventScores=[];
+  document.getElementById('groupStatus').textContent='Berhasil membentuk regu untuk '+r.total+' peserta.';
+  renderEventGroups();refreshScoreGroups();renderRankings();
+ }catch(e){alert(e.message||String(e));}
+}
+function renderEventGroups(){
+ const box=document.getElementById('groupDisplay');
+ if(!eventGroups.length){box.innerHTML='<p class="table-note">Regu belum dibentuk. Klik tombol Buat / Atur Ulang Regu.</p>';return;}
+ let html='';
+ [1,2,3,4].forEach(level=>{
+  const list=eventGroups.filter(x=>x.level===level);
+  if(!list.length)return;
+  html+=`<div class="level-title">${LEVEL_LABELS[level]} • ${list.length} peserta</div><table class="event-table"><thead><tr><th>Regu</th><th>Peserta</th><th>Kelas</th><th>ID</th></tr></thead><tbody>`;
+  const names=[...new Set(list.map(x=>x.regu))].sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')));
+  names.forEach(g=>{
+   list.filter(x=>x.regu===g).forEach((p,i)=>{html+=`<tr>${i===0?`<td rowspan="${list.filter(x=>x.regu===g).length}"><b>${g}</b><br>${list.filter(x=>x.regu===g).length} orang</td>`:''}<td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.id)}</td></tr>`;});
+  });
+  html+='</tbody></table>';
+ });
+ box.innerHTML=html;
+}
+function refreshScoreGroups(){
+ const level=Number(document.getElementById('scoreLevel').value),sel=document.getElementById('scoreGroup');
+ const groups=[...new Set(eventGroups.filter(x=>x.level===level).map(x=>x.regu))].sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')));
+ sel.innerHTML=groups.length?groups.map(g=>`<option value="${g}">${g}</option>`).join(''):'<option value="">Belum ada regu untuk level ini</option>';
+ loadScoreToForm();
+}
+function loadScoreToForm(){
+ const level=Number(document.getElementById('scoreLevel').value),regu=document.getElementById('scoreGroup').value;
+ const s=eventScores.find(x=>x.level===level&&x.regu===regu);
+ const keys=['pos1Materi','pos1Kelompok','pos2Materi','pos2Kelompok','pos3Materi','pos3Kelompok','pos4Materi','pos4Kelompok'];
+ const ids=['p1m','p1k','p2m','p2k','p3m','p3k','p4m','p4k'];
+ ids.forEach((id,i)=>document.getElementById(id).value=s&&s[keys[i]]!==''?s[keys[i]]:'');
+ document.getElementById('scoreNotes').value=s?s.catatan||'':'';
+ document.getElementById('scoreJudge').value=s?s.penilai||'':'';
+}
+document.getElementById('scoreGroup').addEventListener('change',loadScoreToForm);
+function clearScoreForm(){['p1m','p1k','p2m','p2k','p3m','p3k','p4m','p4k','scoreNotes','scoreJudge'].forEach(id=>document.getElementById(id).value='');}
+async function saveEventScore(){
+ const level=Number(document.getElementById('scoreLevel').value),regu=document.getElementById('scoreGroup').value;
+ if(!regu)return alert('Bentuk regu terlebih dahulu.');
+ const ids=['p1m','p1k','p2m','p2k','p3m','p3k','p4m','p4k'];
+ const vals=ids.map(id=>document.getElementById(id).value);
+ if(vals.some(v=>v===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100))return alert('Isi semua nilai POS dengan angka 0 sampai 100.');
+ const d={level,regu,pos1Materi:vals[0],pos1Kelompok:vals[1],pos2Materi:vals[2],pos2Kelompok:vals[3],pos3Materi:vals[4],pos3Kelompok:vals[5],pos4Materi:vals[6],pos4Kelompok:vals[7],catatan:document.getElementById('scoreNotes').value,penilai:document.getElementById('scoreJudge').value};
+ try{
+  const r=await api('saveEventScore',d);if(!r.status)throw Error(r.message||'Gagal menyimpan nilai.');
+  const fresh=await api('getEventData');if(fresh.status){eventGroups=fresh.groups||[];eventScores=fresh.scores||[];}
+  document.getElementById('scoreStatus').textContent=r.message;
+  renderRankings();loadScoreToForm();
+ }catch(e){document.getElementById('scoreStatus').textContent='Gagal: '+e.message;}
+}
+function renderRankings(){
+ const box=document.getElementById('rankingDisplay');
+ if(!box)return;
+ const fields=['pos1Materi','pos1Kelompok','pos2Materi','pos2Kelompok','pos3Materi','pos3Kelompok','pos4Materi','pos4Kelompok'];
+ let html='';
+ [1,2,3,4].forEach(level=>{
+  const regs=[...new Set(eventGroups.filter(g=>g.level===level).map(g=>g.regu))];
+  if(!regs.length)return;
+  const ranked=regs.map(regu=>{
+   const s=eventScores.find(x=>x.level===level&&x.regu===regu);
+   const complete=s&&fields.every(k=>s[k]!==''&&s[k]!==null&&s[k]!==undefined&&Number.isFinite(Number(s[k])));
+   const avg=complete?fields.reduce((sum,k)=>sum+Number(s[k]),0)/8:null;
+   return {regu,avg,complete};
+  }).filter(x=>x.complete).sort((a,b)=>b.avg-a.avg||a.regu.localeCompare(b.regu,'id',{numeric:true}));
+  html+=`<div class="level-title">${LEVEL_LABELS[level]}</div>`;
+  if(!ranked.length){html+='<p class="table-note">Belum ada regu dengan 8 komponen nilai lengkap.</p>';return;}
+  html+='<table class="event-table"><thead><tr><th>Peringkat</th><th>Regu</th><th>Nilai Akhir (rata-rata)</th><th>Status</th></tr></thead><tbody>';
+  let lastAvg=null,lastRank=0;
+  ranked.forEach((x,i)=>{
+   const rank=(lastAvg!==null&&x.avg===lastAvg)?lastRank:i+1;
+   lastAvg=x.avg;lastRank=rank;
+   if(rank<=3)html+=`<tr class="${rank===1?'winner':''}"><td>${rank}</td><td><b>${x.regu}</b></td><td>${x.avg.toFixed(2)}</td><td>${['','Juara 1','Juara 2','Juara 3'][rank]}</td></tr>`;
+  });
+  html+='</tbody></table>';
+ });
+ box.innerHTML=html||'<p class="table-note">Belum ada data regu.</p>';
+}
+
 window.addEventListener('load',()=>{localStorage.removeItem('edufun_admin_token');token='';document.getElementById('login').classList.remove('hidden');document.getElementById('panel').classList.add('hidden');frameImage=new Image();frameImage.onload=()=>{if(photoSource)drawPhoto(photoSource)};frameImage.onerror=()=>{frameImage=null};frameImage.src='assets/twibbon.png'})
 </script></body></html>
