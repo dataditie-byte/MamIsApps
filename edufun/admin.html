@@ -16,7 +16,7 @@ body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{backgrou
 .score-item{background:#f6fafb;border:1px solid #dce8ed;padding:9px;border-radius:8px}
 .score-item label{margin:0 0 5px;font-size:12px}
 .level-title{margin:14px 0 6px;color:#087f8c;font-weight:800}
-.winner{background:#fff9e8}
+.winner{background:#fff9e8}.assign-list{max-height:300px;overflow:auto;border:1px solid #dbe5ec;border-radius:8px;padding:8px;background:#fff}.assign-row{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #edf1f5;font-size:13px}.assign-row:last-child{border-bottom:0}.assign-row input{width:auto}.assign-current{margin-left:auto;color:#087f8c;font-size:11px;font-weight:700}
 @media(max-width:700px){.score-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
 
 </style></head><body><header><h1>EduFun! — Admin</h1><div>Sanggar Belajar Mam Is</div></header><main>
@@ -25,28 +25,38 @@ body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{backgrou
 <div class="grid"><div class="card">Total peserta<div id="nPeserta" class="stat">0</div></div><div class="card">Menunggu pembayaran<div id="nPending" class="stat">0</div></div><div class="card">Lunas<div id="nLunas" class="stat">0</div></div><div class="card">Hadir<div id="nHadir" class="stat">0</div></div></div>
 <div class="card"><h2>Data Peserta</h2><button type="button" onclick="load()">Muat Ulang</button><p class="table-note">Tandai kehadiran secara manual. Tombol Kirim membuka WhatsApp dengan pesan dan tautan Drive; setelah admin benar-benar menekan Kirim di WhatsApp, gunakan tombol Tandai Terkirim.</p><div class="scroll"><table><thead><tr><th>Nomor</th><th>Nama</th><th>Kelas</th><th>Kontak</th><th>Metode</th><th>Pembayaran</th><th>Hadir</th><th>Status Pengiriman</th><th class="actions-cell">Aksi Operasional</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 
+
+
+<div class="card"><h2>Konfirmasi Pembayaran</h2><p>Pilih peserta pada tabel, lalu tandai lunas setelah menerima cash atau memeriksa transfer/QRIS.</p><div id="selected">Belum ada peserta dipilih.</div><button type="button" onclick="paid()">Tandai Lunas</button></div>
+<div class="card"><h2>Pengaturan Pembayaran</h2><label>Nama bank / rekening</label><input id="bank" placeholder="Bank, nomor rekening, nama pemilik"><label>Unggah gambar QRIS</label><input id="qris" type="file" accept="image/*"><button type="button" onclick="saveSettings()">Simpan pengaturan</button><img id="qrisPreview" class="preview"></div>
+<div class="card"><h2>Absensi & Foto Twibbon</h2><p>Pilih peserta yang sudah hadir. Foto pendaftaran akan dimuat otomatis jika tersedia. Foto manual tetap bisa digunakan sebagai cadangan.</p><div id="photoStatus" class="status">Belum ada peserta dipilih.</div><label>Foto peserta (cadangan manual)</label><input id="photo" type="file" accept="image/*" capture="environment"><div class="photo-tools"><button type="button" onclick="useRegistrationPhoto()">Gunakan Foto Pendaftaran</button><button type="button" class="secondary" onclick="makeTwibbon()">Buat & Simpan Foto Twibbon</button></div><div class="photo-note">Foto pendaftaran digunakan otomatis saat peserta dipilih. Jika tidak tersedia, pilih foto manual. Hasil Twibbon tidak otomatis mengubah status kehadiran.</div><div class="position-tools"><label for="photoZoom">Perbesar/perkecil foto</label><input id="photoZoom" type="range" min="0.4" max="3" step="0.05" value="1"><button type="button" onclick="resetPhotoPosition()">Atur ulang posisi</button></div><div class="photo-note">Geser foto langsung pada gambar untuk mengatur letaknya. Gunakan penggeser untuk memperbesar atau memperkecil.</div><div class="canvas-wrap"><canvas id="canvas" width="1080" height="1080"></canvas></div></div>
+<div class="card"><h2>Sertifikat EduFun</h2><p>Template sertifikat hijau dari Sanggar Belajar Mam Is telah disiapkan. Penerbitan PDF dinamis dengan nama peserta dan QR unik telah tersedia.</p><img src="certificate-template.png" style="width:100%;max-width:650px;border-radius:8px;border:1px solid #dbe3e8" alt="Template sertifikat EduFun"><button type="button" onclick="issueCert()">Terbitkan sertifikat peserta terpilih</button><div id="certResult"></div></div>
+
 <div class="card" id="eventManagement">
  <h2>Manajemen Hari H EduFun</h2>
  <p class="table-note">Kelola absensi, pembagian regu, penilaian empat POS, dan peringkat pemenang setiap level.</p>
  <div class="event-grid">
   <div class="event-box">
    <h3>1. Absensi Peserta</h3>
-   <label for="rosterClass">Filter kelas</label>
-   <select id="rosterClass">
-    <option value="all">Semua kelas</option>
-    <option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option>
-    <option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option>
-    <option>Kelas 7</option><option>Kelas 8</option><option>Kelas 9</option>
-    <option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option>
-   </select>
+   <label for="rosterLevel">Filter level</label>
+   <select id="rosterLevel"><option value="all">Semua level</option><option value="1">Level 1 — SD Kelas 1–3</option><option value="2">Level 2 — SD Kelas 4–6</option><option value="3">Level 3 — SMP Kelas 7–9</option><option value="4">Level 4 — SMA Kelas 10–12</option></select>
+   <label for="rosterGroup">Filter regu</label><select id="rosterGroup"><option value="all">Semua regu</option></select>
+   <label for="rosterClass">Filter kelas (opsional)</label>
+   <select id="rosterClass"><option value="all">Semua kelas</option><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option><option>Kelas 7</option><option>Kelas 8</option><option>Kelas 9</option><option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option></select>
    <p id="rosterCount" class="table-note">0 peserta</p>
    <button type="button" onclick="printRoster()">Cetak Absensi / PDF</button>
   </div>
   <div class="event-box">
-   <h3>2. Pembagian Regu</h3>
-   <p class="table-note">Peserta dikelompokkan otomatis berdasarkan kelas ke dalam maksimal 6 regu per level.</p>
-   <button type="button" onclick="createEventGroups()">Buat / Atur Ulang Regu</button>
-   <p id="groupStatus" class="table-note">Regu belum dimuat.</p>
+   <h3>2. Pembagian Regu Manual</h3>
+   <p class="table-note">Pilih level, tentukan nama regu, centang peserta, lalu simpan. Maksimal 6 regu untuk setiap level. Peserta dapat dipindahkan regu dengan menyimpan ulang.</p>
+   <label for="assignLevel">Level peserta</label>
+   <select id="assignLevel" onchange="renderAssignableParticipants()"><option value="1">Level 1 — SD Kelas 1–3</option><option value="2">Level 2 — SD Kelas 4–6</option><option value="3">Level 3 — SMP Kelas 7–9</option><option value="4">Level 4 — SMA Kelas 10–12</option></select>
+   <label for="assignGroup">Pilih regu yang sudah ada</label><select id="assignGroup" onchange="syncGroupNameFromSelect()"><option value="__new__">+ Buat nama regu baru</option></select>
+   <label for="assignGroupName">Nama kelompok / regu</label><input id="assignGroupName" maxlength="40" placeholder="Contoh: Regu Matahari">
+   <div class="event-actions"><button type="button" class="secondary" onclick="selectAllAssignable(true)">Pilih semua</button><button type="button" class="secondary" onclick="selectAllAssignable(false)">Kosongkan pilihan</button></div>
+   <div id="assignParticipantList" class="assign-list"></div>
+   <div class="event-actions"><button type="button" onclick="saveManualGroup()">Simpan Anggota Regu</button></div>
+   <p id="groupStatus" class="table-note">Belum ada regu tersimpan.</p>
   </div>
  </div>
  <div id="groupDisplay"></div>
@@ -83,11 +93,6 @@ body{margin:0;background:#f3f6fa;font-family:Arial;color:#263445}header{backgrou
  <p class="table-note">Peringkat ditampilkan setelah seluruh 8 komponen nilai untuk suatu regu tersimpan.</p>
  <div id="rankingDisplay"></div>
 </div>
-
-<div class="card"><h2>Konfirmasi Pembayaran</h2><p>Pilih peserta pada tabel, lalu tandai lunas setelah menerima cash atau memeriksa transfer/QRIS.</p><div id="selected">Belum ada peserta dipilih.</div><button type="button" onclick="paid()">Tandai Lunas</button></div>
-<div class="card"><h2>Pengaturan Pembayaran</h2><label>Nama bank / rekening</label><input id="bank" placeholder="Bank, nomor rekening, nama pemilik"><label>Unggah gambar QRIS</label><input id="qris" type="file" accept="image/*"><button type="button" onclick="saveSettings()">Simpan pengaturan</button><img id="qrisPreview" class="preview"></div>
-<div class="card"><h2>Absensi & Foto Twibbon</h2><p>Pilih peserta yang sudah hadir. Foto pendaftaran akan dimuat otomatis jika tersedia. Foto manual tetap bisa digunakan sebagai cadangan.</p><div id="photoStatus" class="status">Belum ada peserta dipilih.</div><label>Foto peserta (cadangan manual)</label><input id="photo" type="file" accept="image/*" capture="environment"><div class="photo-tools"><button type="button" onclick="useRegistrationPhoto()">Gunakan Foto Pendaftaran</button><button type="button" class="secondary" onclick="makeTwibbon()">Buat & Simpan Foto Twibbon</button></div><div class="photo-note">Foto pendaftaran digunakan otomatis saat peserta dipilih. Jika tidak tersedia, pilih foto manual. Hasil Twibbon tidak otomatis mengubah status kehadiran.</div><div class="position-tools"><label for="photoZoom">Perbesar/perkecil foto</label><input id="photoZoom" type="range" min="0.4" max="3" step="0.05" value="1"><button type="button" onclick="resetPhotoPosition()">Atur ulang posisi</button></div><div class="photo-note">Geser foto langsung pada gambar untuk mengatur letaknya. Gunakan penggeser untuk memperbesar atau memperkecil.</div><div class="canvas-wrap"><canvas id="canvas" width="1080" height="1080"></canvas></div></div>
-<div class="card"><h2>Sertifikat EduFun</h2><p>Template sertifikat hijau dari Sanggar Belajar Mam Is telah disiapkan. Penerbitan PDF dinamis dengan nama peserta dan QR unik telah tersedia.</p><img src="certificate-template.png" style="width:100%;max-width:650px;border-radius:8px;border:1px solid #dbe3e8" alt="Template sertifikat EduFun"><button type="button" onclick="issueCert()">Terbitkan sertifikat peserta terpilih</button><div id="certResult"></div></div>
 </section></main>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbx6MBFktfLLXYhkvTRWeK5-FE83F5jjgNvVyVh1BCMkEuBY4D_h-tJpw_jqfKGi8hKwzg/exec';
@@ -272,69 +277,68 @@ async function issueCert(){if(!selected)return alert('Pilih peserta');try{let r=
 // ===== EDUFUN HARI H =====
 let eventGroups=[],eventScores=[];
 const LEVEL_LABELS={1:'Level 1 — SD Kelas 1–3',2:'Level 2 — SD Kelas 4–6',3:'Level 3 — SMP Kelas 7–9',4:'Level 4 — SMA Kelas 10–12'};
+function levelOfClass(k){const m=String(k||'').match(/(\d{1,2})/);if(!m)return 0;const n=Number(m[1]);return n<=3?1:n<=6?2:n<=9?3:n<=12?4:0;}
+function assignedFor(id){return eventGroups.find(x=>String(x.id)===String(id));}
 async function loadEventData(){
  try{
-  const r=await api('getEventData');
-  if(!r.status)throw Error(r.message||'Data Hari H tidak dapat dimuat.');
+  const r=await api('getEventData');if(!r.status)throw Error(r.message||'Data Hari H tidak dapat dimuat.');
   eventGroups=r.groups||[];eventScores=r.scores||[];
-  document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';
-  renderEventGroups();refreshScoreGroups();renderRankings();
+  refreshAssignGroupOptions();refreshRosterFilters();renderAssignableParticipants();renderEventGroups();refreshScoreGroups();renderRankings();
  }catch(e){document.getElementById('groupStatus').textContent='Belum tersedia: '+e.message;}
 }
+function refreshRosterFilters(){
+ const level=document.getElementById('rosterLevel').value,sel=document.getElementById('rosterGroup');
+ const names=[...new Set(eventGroups.filter(x=>level==='all'||x.level===Number(level)).map(x=>x.regu))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+ const old=sel.value;sel.innerHTML='<option value="all">Semua regu</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ sel.disabled=level==='all';if(names.includes(old))sel.value=old;else sel.value='all';
+ document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';
+}
 function rosterPeople(){
- const f=document.getElementById('rosterClass').value;
- return people.filter(p=>f==='all'||String(p.kelas)===f).slice().sort((a,b)=>String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
+ const f=document.getElementById('rosterClass').value,l=document.getElementById('rosterLevel').value,g=document.getElementById('rosterGroup').value;
+ return people.filter(p=>{const a=assignedFor(p.id),lev=levelOfClass(p.kelas);return (f==='all'||String(p.kelas)===f)&&(l==='all'||lev===Number(l))&&(g==='all'?(l==='all'||!a||a.level===Number(l)):!!a&&a.regu===g&&(l==='all'||a.level===Number(l)));})
+ .map(p=>({...p,level:levelOfClass(p.kelas),regu:(assignedFor(p.id)||{}).regu||'Belum ditentukan'}))
+ .sort((a,b)=>a.level-b.level||String(a.regu).localeCompare(String(b.regu),'id',{numeric:true})||String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
 }
-document.getElementById('rosterClass').addEventListener('change',()=>{document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';});
+['rosterClass','rosterLevel','rosterGroup'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(id==='rosterLevel')refreshRosterFilters();document.getElementById('rosterCount').textContent=rosterPeople().length+' peserta sesuai filter.';}));
 function printRoster(){
- const list=rosterPeople(),filter=document.getElementById('rosterClass').value;
- const title=filter==='all'?'Semua Kelas':filter;
- const rows=list.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.id)}</td><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.wa||'')}</td><td></td></tr>`).join('');
+ const list=rosterPeople(),level=document.getElementById('rosterLevel').value,group=document.getElementById('rosterGroup').value,cl=document.getElementById('rosterClass').value;
+ const levelTitle=level==='all'?'Semua Level':LEVEL_LABELS[level],groupTitle=group==='all'?'Semua Regu':group,classTitle=cl==='all'?'Semua Kelas':cl;
+ const rows=list.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.id)}</td><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.regu)}</td><td></td></tr>`).join('');
  const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak absensi.');return;}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Absensi EduFun - ${title}</title><style>
- @page{size:A4 portrait;margin:14mm}body{font-family:Arial,sans-serif;color:#172b3d;font-size:11px}
- h1{font-size:20px;text-align:center;margin:0 0 4px;color:#087f8c}h2{text-align:center;font-size:14px;margin:0 0 12px}
- .meta{display:flex;justify-content:space-between;margin:14px 0 8px;font-size:11px}
- table{width:100%;border-collapse:collapse}th,td{border:1px solid #7b8794;padding:7px;text-align:left}
- th{background:#e8f4f5}td:nth-child(1),td:nth-child(6){text-align:center}
- .sign{margin-top:30px;display:flex;justify-content:flex-end}.sign div{width:180px;text-align:center}
- @media print{button{display:none}}
- </style></head><body><h1>EDUFUN — SANGGAR BELAJAR MAM IS</h1><h2>DAFTAR HADIR PESERTA • OUTDOOR LEARNING DAY</h2>
- <div class="meta"><span>Filter: <b>${title}</b></span><span>20 Desember 2026 • Taman Sukamaju, Cilodong</span></div>
- <table><thead><tr><th style="width:35px">No.</th><th style="width:90px">ID Peserta</th><th>Nama Peserta</th><th style="width:70px">Kelas</th><th style="width:110px">WhatsApp</th><th style="width:90px">Paraf / Hadir</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Belum ada peserta pada filter ini.</td></tr>'}</tbody></table>
- <div class="sign"><div>Petugas Absensi<br><br><br>(__________________)</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);
- w.document.close();
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Absensi EduFun</title><style>@page{size:A4 portrait;margin:14mm}body{font-family:Arial,sans-serif;color:#172b3d;font-size:11px}h1{font-size:20px;text-align:center;margin:0 0 4px;color:#087f8c}h2{text-align:center;font-size:14px;margin:0 0 12px}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px;font-size:11px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #7b8794;padding:7px;text-align:left}th{background:#e8f4f5}td:first-child,td:last-child{text-align:center}.sign{margin-top:30px;display:flex;justify-content:flex-end}.sign div{width:180px;text-align:center}</style></head><body><h1>EDUFUN — SANGGAR BELAJAR MAM IS</h1><h2>DAFTAR HADIR PESERTA • OUTDOOR LEARNING DAY</h2><div class="meta"><span>Level: <b>${esc(levelTitle)}</b></span><span>Regu: <b>${esc(groupTitle)}</b></span><span>Kelas: <b>${esc(classTitle)}</b></span><span>20 Desember 2026 • Taman Sukamaju, Cilodong</span></div><table><thead><tr><th>No.</th><th>ID Peserta</th><th>Nama Peserta</th><th>Kelas</th><th>Nama Regu</th><th>Paraf / Hadir</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Belum ada peserta pada filter ini.</td></tr>'}</tbody></table><div class="sign"><div>Petugas Absensi<br><br><br>(__________________)</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);w.document.close();
 }
-async function createEventGroups(){
- if(!people.length)return alert('Data peserta belum dimuat.');
- if(!confirm('Buat ulang pembagian regu berdasarkan data peserta saat ini? Pembagian regu lama dan seluruh penilaian yang sudah tersimpan akan diganti/dikosongkan.'))return;
- try{
-  const r=await api('generateEventGroups');
-  if(!r.status)throw Error(r.message||'Pembagian regu gagal dibuat.');
-  eventGroups=r.groups||[];eventScores=[];
-  document.getElementById('groupStatus').textContent='Berhasil membentuk regu untuk '+r.total+' peserta.';
-  renderEventGroups();refreshScoreGroups();renderRankings();
+function renderAssignableParticipants(){
+ const level=Number(document.getElementById('assignLevel').value),box=document.getElementById('assignParticipantList');
+ const list=people.filter(p=>levelOfClass(p.kelas)===level).sort((a,b)=>String(a.kelas).localeCompare(String(b.kelas),'id',{numeric:true})||String(a.nama).localeCompare(String(b.nama),'id'));
+ if(!list.length){box.innerHTML='<p class="table-note">Belum ada peserta pada level ini.</p>';return;}
+ box.innerHTML=list.map(p=>{const a=assignedFor(p.id);return `<label class="assign-row"><input type="checkbox" class="assign-person" value="${esc(p.id)}"><span><b>${esc(p.nama)}</b><br><small>${esc(p.kelas)} • ${esc(p.id)}</small></span>${a?`<span class="assign-current">${esc(a.regu)}</span>`:'<span class="assign-current">Belum ada regu</span>'}</label>`}).join('');
+}
+function selectAllAssignable(flag){document.querySelectorAll('.assign-person').forEach(x=>x.checked=flag);}
+function refreshAssignGroupOptions(){
+ const level=Number(document.getElementById('assignLevel').value),sel=document.getElementById('assignGroup');
+ const names=[...new Set(eventGroups.filter(x=>x.level===level).map(x=>x.regu))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+ sel.innerHTML='<option value="__new__">+ Buat nama regu baru</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+}
+function syncGroupNameFromSelect(){const v=document.getElementById('assignGroup').value;document.getElementById('assignGroupName').value=v==='__new__'?'':v;document.querySelectorAll('.assign-person').forEach(cb=>{const a=assignedFor(cb.value);cb.checked=v!=='__new__'&&!!a&&a.regu===v&&a.level===Number(document.getElementById('assignLevel').value);});}
+document.getElementById('assignLevel').addEventListener('change',()=>{refreshAssignGroupOptions();renderAssignableParticipants();});
+async function saveManualGroup(){
+ const level=Number(document.getElementById('assignLevel').value),regu=document.getElementById('assignGroupName').value.trim();
+ const ids=[...document.querySelectorAll('.assign-person:checked')].map(x=>x.value);
+ if(!regu)return alert('Masukkan nama regu.');if(!ids.length)return alert('Pilih minimal satu peserta.');
+ if(!confirm(`Masukkan ${ids.length} peserta ke ${regu} pada ${LEVEL_LABELS[level]}? Peserta yang sebelumnya berada di regu lain akan dipindahkan.`))return;
+ try{const r=await api('saveEventGroupAssignments',{level,regu,participantIds:ids});if(!r.status)throw Error(r.message||'Gagal menyimpan anggota regu.');
+  const fresh=await api('getEventData');if(!fresh.status)throw Error(fresh.message||'Gagal memuat ulang regu.');eventGroups=fresh.groups||[];eventScores=fresh.scores||[];
+  document.getElementById('groupStatus').textContent=r.message||'Anggota regu berhasil disimpan.';refreshAssignGroupOptions();renderAssignableParticipants();refreshRosterFilters();renderEventGroups();refreshScoreGroups();renderRankings();
  }catch(e){alert(e.message||String(e));}
 }
 function renderEventGroups(){
- const box=document.getElementById('groupDisplay');
- if(!eventGroups.length){box.innerHTML='<p class="table-note">Regu belum dibentuk. Klik tombol Buat / Atur Ulang Regu.</p>';return;}
- let html='';
- [1,2,3,4].forEach(level=>{
-  const list=eventGroups.filter(x=>x.level===level);
-  if(!list.length)return;
-  html+=`<div class="level-title">${LEVEL_LABELS[level]} • ${list.length} peserta</div><table class="event-table"><thead><tr><th>Regu</th><th>Peserta</th><th>Kelas</th><th>ID</th></tr></thead><tbody>`;
-  const names=[...new Set(list.map(x=>x.regu))].sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')));
-  names.forEach(g=>{
-   list.filter(x=>x.regu===g).forEach((p,i)=>{html+=`<tr>${i===0?`<td rowspan="${list.filter(x=>x.regu===g).length}"><b>${g}</b><br>${list.filter(x=>x.regu===g).length} orang</td>`:''}<td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.id)}</td></tr>`;});
-  });
-  html+='</tbody></table>';
- });
- box.innerHTML=html;
+ const box=document.getElementById('groupDisplay');if(!eventGroups.length){box.innerHTML='<p class="table-note">Belum ada pembagian regu. Pilih peserta dan simpan ke nama regu di atas.</p>';return;}
+ let html='';[1,2,3,4].forEach(level=>{const list=eventGroups.filter(x=>x.level===level);if(!list.length)return;html+=`<div class="level-title">${LEVEL_LABELS[level]} • ${list.length} peserta</div><table class="event-table"><thead><tr><th>Nama Regu</th><th>Peserta</th><th>Kelas</th><th>ID</th></tr></thead><tbody>`;
+  const names=[...new Set(list.map(x=>x.regu))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));names.forEach(g=>{const members=list.filter(x=>x.regu===g);members.forEach((p,i)=>{html+=`<tr>${i===0?`<td rowspan="${members.length}"><b>${esc(g)}</b><br>${members.length} orang</td>`:''}<td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td><td>${esc(p.id)}</td></tr>`;});});html+='</tbody></table>';});box.innerHTML=html;
 }
 function refreshScoreGroups(){
  const level=Number(document.getElementById('scoreLevel').value),sel=document.getElementById('scoreGroup');
- const groups=[...new Set(eventGroups.filter(x=>x.level===level).map(x=>x.regu))].sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')));
+ const groups=[...new Set(eventGroups.filter(x=>x.level===level).map(x=>x.regu))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
  sel.innerHTML=groups.length?groups.map(g=>`<option value="${g}">${g}</option>`).join(''):'<option value="">Belum ada regu untuk level ini</option>';
  loadScoreToForm();
 }
@@ -382,7 +386,7 @@ function renderRankings(){
   html+='<table class="event-table"><thead><tr><th>Peringkat</th><th>Regu</th><th>Nilai Akhir (rata-rata)</th><th>Status</th></tr></thead><tbody>';
   let lastAvg=null,lastRank=0;
   ranked.forEach((x,i)=>{
-   const rank=(lastAvg!==null&&x.avg===lastAvg)?lastRank:i+1;
+   const rank=(lastAvg!==null&&Math.abs(x.avg-lastAvg)<0.000001)?lastRank:i+1;
    lastAvg=x.avg;lastRank=rank;
    if(rank<=3)html+=`<tr class="${rank===1?'winner':''}"><td>${rank}</td><td><b>${x.regu}</b></td><td>${x.avg.toFixed(2)}</td><td>${['','Juara 1','Juara 2','Juara 3'][rank]}</td></tr>`;
   });
