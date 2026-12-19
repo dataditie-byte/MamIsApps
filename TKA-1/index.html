@@ -17,6 +17,7 @@ button{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);colo
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.nav button{padding:7px 11px;background:#e6edf4;color:#26384d}.nav button.done{background:#c8efea}.nav button.current{outline:2px solid var(--orange)}
 .actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.timer{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
 .notice{padding:12px;background:#fff5e9;border-left:4px solid var(--orange);border-radius:8px}.success{background:#e9f8f4;border-left-color:var(--teal)}
+.question-image{margin:16px 0;text-align:center}.question-image img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:0 auto;border:1px solid #e0e6ed;border-radius:12px;background:#fff;padding:8px}.question-image figcaption{font-size:13px;color:#607187;margin-top:6px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}header img{width:64px}main{margin:14px auto}.panel{padding:16px}}
 </style></head><body>
 <script>
@@ -92,7 +93,14 @@ async function startExam(){const rulesMsg=document.getElementById("rulesMsg");if
 function msg(t){document.getElementById("loginMsg").textContent=t}
 function clock(){let left=Math.max(0,deadline-Date.now()),sec=Math.floor(left/1000);document.getElementById("timer").textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":");if(left<=0){clearInterval(tick);submitExam(true)}}
 function render(){let q=exam.questions[idx];document.getElementById("counter").textContent=`Soal ${idx+1} dari ${exam.questions.length}`;document.getElementById("qtype").textContent=q.type==="PG"?"Pilihan Ganda":q.type==="MCMA"?"Pilihan Ganda Kompleks":"Kategori Benar/Salah";document.getElementById("bar").style.width=((idx+1)/exam.questions.length*100)+"%";
- let html="";if(q.passage)html+=`<div class="notice"><b>Bacaan</b><p>${esc(q.passage)}</p></div>`;html+=`<h2 style="margin-top:18px">${esc(q.stem)}</h2>`;
+ let html="";
+ if(q.passage)html+=`<div class="notice"><b>Bacaan</b><p>${esc(q.passage)}</p></div>`;
+ // Ilustrasi soal: hanya nama berkas SVG yang aman dan berada di folder assets.
+ const imageRef=String(q.imageRef||"").trim();
+ if(/^[A-Za-z0-9_-]+\.svg$/i.test(imageRef)){
+   html+=`<figure class="question-image"><img src="assets/${encodeURIComponent(imageRef)}" alt="Ilustrasi untuk soal nomor ${idx+1}" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Perhatikan ilustrasi berikut.</figcaption></figure>`;
+ }
+ html+=`<h2 style="margin-top:18px">${esc(q.stem)}</h2>`;
  if(q.type==="PG"||q.type==="MCMA"){q.options.forEach((o,i)=>{let checked=q.type==="PG"?answers[q.id]===i:(answers[q.id]||[]).includes(i);html+=`<label class="opt"><input type="${q.type==="PG"?"radio":"checkbox"}" name="ans" ${checked?"checked":""} onchange="choose(${i},'${q.type}')"><span>${"ABCDEFGH"[i]||i+1}. ${esc(o)}</span></label>`})}
  else {q.statements.forEach((s,i)=>{let v=(answers[q.id]||{})[i]??"";html+=`<div class="statement"><b>${i+1}.</b> ${esc(s)}<select onchange="chooseCat(${i},this.value)"><option value="">Pilih</option><option value="true" ${v===true?"selected":""}>Benar</option><option value="false" ${v===false?"selected":""}>Salah</option></select></div>`})}
  document.getElementById("question").innerHTML=html;document.getElementById("prev").disabled=idx===0;document.getElementById("next").classList.toggle("hidden",idx===exam.questions.length-1);document.getElementById("submit").classList.toggle("hidden",idx!==exam.questions.length-1);
